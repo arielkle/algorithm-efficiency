@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>יעילות אלגוריתמים</title>
+<meta name="claude:search" content="Hebrew interactive learning site that opens on a full-screen illustrated cover, for high school computer science on algorithm efficiency and Big O. Three units cover input length, elementary operations and basic steps, and constant-factor versus order-of-growth improvement. Students count loop steps, race linear against binary search, watch bubble sort against merge sort, and answer quizzes with code in Java, C# or Python. Illustrated anime fantasy academy look in night blue, gold and crystal teal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1c3a;--deep:#0a1429;--lift:#1a2b52;--ink:#f2ecdc;--soft:#bfc8dd;--gold:#f3c65d;--teal:#5fe3e0;--wine:#6b2138;--rose:#ff8fa0;--paper:#fffaf0;--line:#3a4c78}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,"Open Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",David,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900;color:var(--gold)}h2{font-size:clamp(26px,3.4vw,36px);font-weight:900}h3{font-size:22px;font-weight:700}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--teal)}img{display:block;max-width:100%}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+.deep{background:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+h2+p,h2+.two,h2+div{margin-top:16px}
+x-o{direction:ltr;unicode-bidi:isolate;display:inline-block;font:600 .92em "JetBrains Mono",monospace;color:var(--gold);white-space:nowrap}
+button,.btn{font:700 17px/1.2 Assistant,Arial,sans-serif;min-height:44px;padding:10px 20px;border:2px solid var(--gold);border-radius:6px;background:transparent;color:var(--gold);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:#f3c65d22}.main{background:var(--gold);color:#1b1405}.main:hover{background:#ffdc85}
+button[aria-pressed=true]{background:var(--gold);color:#1b1405}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--deep);border-bottom:2px solid var(--gold)}
+nav{display:flex;overflow-x:auto;max-width:1240px;margin:auto;padding-inline:8px;scrollbar-width:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;padding:12px 14px;min-height:48px;border-bottom:4px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+.on [data-v]{display:none}.on [data-v].show{display:block}
+</style>
+<header><nav aria-label="פרקי האתר"><a href="#home">שער</a><a href="#contents">יחידות הלימוד</a><a href="#input">1. אורך קלט</a><a href="#counting">2. פעולות יסוד וצעד בסיסי</a><a href="#growth">3. שיפור בקבוע וסדר גודל</a></nav></header>
+<main>
+
+<section data-v="home">
+<style>
+.cover{display:grid;place-items:center;height:100vh;height:100dvh;background:var(--deep)}
+.cover img{width:100%;height:100vh;height:100dvh;object-fit:contain}
+.cover:focus-visible{outline-offset:-6px}
+.cov header,.cov footer{display:none}
+.say{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center;margin-block:18px}
+.say img{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
+.say p{position:relative;margin:0;justify-self:start;background:var(--paper);color:#17203a;border:3px solid #060c1a;border-radius:26px;padding:14px 22px;font-weight:600;max-width:58ch}
+.say p::before{content:"";position:absolute;right:-19px;top:50%;margin-top:-11px;border:11px solid transparent;border-left:19px solid var(--paper);border-right:0}
+.say.t{grid-template-columns:minmax(0,1fr) 84px}.say.t img{order:2}.say.t p{justify-self:end}
+.say.t p::before{right:auto;left:-19px;border:11px solid transparent;border-right:19px solid var(--paper);border-left:0}
+.say x-o{color:#8a2440}
+.manga{background:var(--paper);padding:12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}
+.manga a{position:relative;grid-column:span 2;height:280px;color:#17203a;text-decoration:none;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.manga img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.manga a:hover img{transform:scale(1.06)}
+.manga span{position:absolute;right:-2px;bottom:-2px;background:var(--paper);padding:12px 18px 4px 22px;max-width:88%;font-size:16px;line-height:1.35;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%)}
+.manga b{display:block;font:900 25px/1.15 "Frank Ruhl Libre",David,serif}
+@media(min-width:761px){.manga a:nth-child(1){clip-path:polygon(0 0,100% 0,100% 100%,40px 100%);margin-left:-20px}.manga a:nth-child(2){clip-path:polygon(0 0,calc(100% - 40px) 0,100% 100%,40px 100%);margin-inline:-20px}.manga a:nth-child(3){clip-path:polygon(0 0,calc(100% - 40px) 0,100% 100%,0 100%);margin-right:-20px}}
+.units a:first-child img{object-position:12% 50%}
+.units a{height:clamp(360px,56vh,480px)}.units span{left:-2px;max-width:none;padding:14px 22px 16px;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);min-height:158px}.units b{font-size:26px;margin-block:2px 6px}.units i{display:block;font:700 17px/1.3 Assistant,Arial,sans-serif;color:#8a2440}
+@media(min-width:761px){.units a:nth-child(-n+2) span{padding-left:50px}}
+@media(max-width:760px){.manga a:nth-child(n){grid-column:span 6;height:220px}.units a:nth-child(n){height:330px}.units span{min-height:0}}
+@media(max-width:600px){.say,.say.t{gap:16px;grid-template-columns:60px minmax(0,1fr)}.say.t{grid-template-columns:minmax(0,1fr) 60px}.say img{width:60px;height:60px}.say p{padding:12px 16px}}
+</style>
+<a class="cover" href="#contents"><img src="img/cover.webp" width="1672" height="941" alt="יעילות אלגוריתמים. כניסה לאתר"></a>
+</section>
+
+<section data-v="contents">
+<div class="band"><div><h1>3 יחידות לימוד</h1>
+<div class="manga units">
+<a href="#input"><img src="img/path.webp" alt=""><span><i>יחידה 1</i><b>יעילות - אורך קלט</b>מהו n, ואיך קובעים אותו לכל סוג של קלט</span></a>
+<a href="#counting"><img src="img/time.webp" alt=""><span><i>יחידה 2</i><b>יעילות - פעולות יסוד וצעד בסיסי</b>מה סופרים, ואיך סופרים בלי שעון</span></a>
+<a href="#growth"><img src="img/tree.webp" alt=""><span><i>יחידה 3</i><b>יעילות - שיפור בקבוע וסדר גודל</b>איזה שיפור באמת משנה כשהקלט גדל</span></a>
+</div></div>
+<div style="margin-top:36px">
+<div class="say"><img src="img/girl.webp" alt="התלמידה"><p>התוכנית שלי עובדת! היא מוצאת כל ספר בספרייה. למה שיהיה אכפת לי איך היא עושה את זה?</p></div>
+<div class="say t"><img src="img/teacher.webp" alt="המורה"><p>כי בספרייה יש מיליון ספרים. שביל הזהב עובר על כולם, אחד אחד. עץ הטורקיז מגיע לספר ב־20 צעדים לכל היותר.</p></div>
+</div></div>
+</section>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--wine);min-height:300px}
+.top>div{padding:clamp(28px,4vw,56px) max(5vw,16px);align-self:center}.top>div p{margin:14px 0 0;font-size:19px}
+.top>img{width:100%;height:100%;max-height:380px;object-fit:cover;clip-path:polygon(0 0,calc(100% - 60px) 0,100% 100%,0 100%)}
+@media(min-width:1300px){.top>div{padding-inline-start:calc((100vw - 1180px)/2)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.top>img{height:190px;order:-1;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}}
+.code{direction:ltr;background:#070e1f;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-block:14px}
+.code div{display:flex;gap:4px;padding:6px 8px;background:var(--lift);flex-wrap:wrap}
+.code button{min-height:44px;padding:4px 14px;border:0;font-size:15px;color:var(--soft)}.code button[aria-pressed=true]{background:var(--deep);color:var(--gold)}
+pre{margin:0;padding:14px 0;overflow-x:auto;font:15px/1.7 "JetBrains Mono",monospace;text-align:left}
+pre code{display:block;width:max-content;min-width:100%}pre span{display:block;padding-inline:18px;white-space:pre}pre .hot{background:#f3c65d30;box-shadow:inset 4px 0 var(--gold)}
+.lab{background:var(--lift);border:2px solid var(--gold);border-radius:10px;padding:clamp(16px,3vw,28px)}
+label{font-weight:700;display:block}input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0}
+.big{font:900 clamp(44px,7vw,72px)/1 "Frank Ruhl Libre",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+#cubes{direction:ltr;display:grid;gap:3px;justify-content:center;align-content:start;min-height:220px;margin-top:12px}#cubes svg{width:100%;display:block}
+.sum{list-style:none;margin:0;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.sum li:last-child{border:0;font-weight:700;font-size:20px}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.unit{display:block;font-weight:700;font-size:19px;margin-bottom:8px}
+input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "JetBrains Mono",monospace;padding:8px 14px;background:var(--deep);color:var(--ink);border:2px solid var(--line);border-radius:6px;margin-block:8px 12px}
+.ops{list-style:none;margin:0;padding:0}.ops li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+#cells{direction:ltr;display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}#cells span{min-width:42px;height:42px;padding-inline:8px;display:grid;place-items:center;background:#c98d2c;color:#1b1405;border-radius:4px;font:600 16px "JetBrains Mono",monospace;max-width:100%;overflow:hidden}
+.pb{margin-top:18px}.pb div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pb i{display:block;height:26px;min-width:3px;background:var(--gold);border-radius:3px;margin-top:6px;transition:width .3s}.pb.c i{background:var(--teal)}
+</style>
+<section data-v="input">
+<div class="top"><div><span class="unit">יחידה 1 מתוך 3</span><h1>יעילות - אורך קלט</h1><p>לפני ששואלים כמה עבודה האלגוריתם עושה, שואלים על כמה נתונים הוא עובד.</p></div><img src="img/path.webp" alt="שביל מתפתל של קוביות זהב"></div>
+<div class="band"><div class="two"><div><h2>מהו אורך הקלט?</h2>
+<p><b>אורך הקלט</b> הוא הגודל שקובע כמה עבודה יש לאלגוריתם. מסמנים אותו בדרך כלל באות <x-o>n</x-o>.</p>
+<p>סכום של 10 מספרים ידרוש פחות עבודה מסכום של מיליון מספרים, גם באותו אלגוריתם. לכן לא שואלים "כמה צעדים?" אלא "כמה צעדים <b>כתלות ב־<x-o>n</x-o></b>?"</p></div>
+<div><div class="say"><img src="img/girl.webp" alt="התלמידה"><p>אז אם במערך כתוב המספר מיליארד, אורך הקלט ענק?</p></div><div class="say t"><img src="img/teacher.webp" alt="המורה"><p>לא. במערך סופרים כמה איברים יש, לא מה הערך שלהם. מערך עם שלושה מספרים ענקיים הוא עדיין באורך 3.</p></div></div></div></div>
+<div class="band deep"><div><h2>מצאו את <x-o>n</x-o></h2><p>בחרו סוג קלט, שנו אותו וראו מהו אורך הקלט.</p>
+<div class="lab two"><div><div class="row" id="itabs"><button data-i="arr">מערך</button><button data-i="str">מחרוזת</button><button data-i="mat">מערך דו־ממדי</button><button data-i="num">מספר שלם</button></div>
+<label for="ival" id="ilab" style="margin-top:18px"></label><input type="text" id="ival" dir="ltr" autocomplete="off" maxlength="80"><p id="iexp" style="margin:0"></p></div>
+<div><div class="big" id="iout" aria-live="polite" dir="ltr" style="text-align:right"></div><div id="cells" aria-hidden="true"></div></div></div></div></div>
+<div class="band"><div class="two"><div><h2>לא כל פעולה תלויה באורך הקלט</h2><p>הפעולה הראשונה עוברת על כל המערך, ולכן מספר הצעדים שלה גדל יחד עם <x-o>n</x-o>. השנייה ניגשת לתא אחד בלבד, ולכן היא מבצעת אותה כמות עבודה בכל אורך קלט.</p></div><div><div data-code="sum"></div><div data-code="one"></div></div></div></div>
+<div class="band deep"><div><h2>בדיקה קצרה</h2><div data-quiz="input"></div></div></div>
+<div class="band"><div class="next"><a class="btn" href="#contents">חזרה ליחידות הלימוד</a><a class="btn main" href="#counting">ליחידה 2</a></div></div>
+</section>
+
+<section data-v="counting">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 44"><path d="M20 2 38 11 20 20 2 11z" fill="#ffe9a8"/><path d="M2 11 20 20V42L2 32z" fill="#e0a02f"/><path d="M38 11 20 20V42L38 32z" fill="#b97718"/><path d="M20 2 38 11V32L20 42 2 32V11zM2 11 20 20 38 11M20 20V42" fill="none" stroke="#fff3c9" stroke-width="1.5"/></symbol></svg>
+<div class="top"><div><span class="unit">יחידה 2 מתוך 3</span><h1>יעילות - פעולות יסוד וצעד בסיסי</h1><p>שעון עצר מודד את המחשב. ספירת צעדים מודדת את האלגוריתם.</p></div><img src="img/time.webp" alt="שעון חול זהוב מוקף כוכבים"></div>
+<div class="band"><div class="two"><div><h2>למה לא פשוט למדוד זמן?</h2>
+<p>אותה תוכנית תרוץ בשנייה אחת על מחשב חדש ובעשר שניות על מחשב ישן. לכן זמן בשניות לא אומר אם האלגוריתם עצמו טוב.</p>
+<p>במקום זה סופרים כמה <b>פעולות יסוד</b> האלגוריתם מבצע, כתלות באורך הקלט <x-o>n</x-o>. המספר הזה זהה בכל מחשב.</p></div>
+<div><div class="say"><img src="img/girl.webp" alt="התלמידה"><p>ואם אמצא את מה שחיפשתי כבר בתא הראשון?</p></div><div class="say t"><img src="img/teacher.webp" alt="המורה"><p>מזל לא נחשב. בודקים את <b>המקרה הגרוע ביותר</b>: כמה צעדים יידרשו לכל היותר, בכל קלט בגודל <x-o>n</x-o>.</p></div></div></div></div>
+<div class="band deep"><div class="two"><div><h2>פעולת יסוד</h2><p>פעולה פשוטה אחת, שזמן הביצוע שלה <b>לא תלוי באורך הקלט</b>.</p><ul class="ops"><li><span>השמה</span><x-o>x = 5</x-o></li><li><span>השוואה</span><x-o>a &lt; b</x-o></li><li><span>פעולת חשבון</span><x-o>a + b</x-o></li><li><span>גישה לתא במערך</span><x-o>arr[i]</x-o></li><li><span>קלט או פלט של ערך אחד</span><x-o>print(x)</x-o></li></ul></div>
+<div><h2>צעד בסיסי</h2><p>קבוצה של פעולות יסוד ש<b>מספרן קבוע</b>, ולכן אפשר לספור אותה כיחידה אחת. בדרך כלל זהו גוף הלולאה: בכל סיבוב מתבצע צעד בסיסי אחד.</p><p>למשל, <x-o>sum += arr[i]</x-o> כולל גישה לתא, חיבור והשמה. אלה שלוש פעולות יסוד, אבל צעד בסיסי אחד.</p><p><b>שימו לב:</b> קריאה לפעולה שעוברת על מערך שלם היא לא צעד בסיסי, גם אם היא כתובה בשורה אחת.</p></div></div></div>
+<div class="band"><div><h2>כמה צעדים בסיסיים מתבצעים?</h2><p>בחרו קטע קוד, הזיזו את <x-o>n</x-o>, וכל קובייה היא ביצוע אחד של הצעד הבסיסי, השורה המסומנת.</p>
+<div class="lab two"><div><div class="row" id="ctabs"><button data-c="one">בלי לולאה</button><button data-c="loop">לולאה אחת</button><button data-c="nest">לולאה בתוך לולאה</button></div><div id="ccode"></div><label for="cn">אורך הקלט: <x-o id="cnv"></x-o></label><input type="range" id="cn" min="1" max="12" value="6" dir="ltr"></div>
+<div style="text-align:center"><div class="big" id="ccount" aria-live="polite"></div><div id="cnote"></div><div id="cubes" aria-hidden="true"></div></div></div></div></div>
+<div class="band deep"><div><h2>סופרים סכום של מערך</h2><div class="two"><div><p>כאן כל שורה בטבלה נספרת כפעולה אחת בכל ביצוע שלה.</p><div data-code="sum"></div></div>
+<div><ul class="sum"><li><span>איפוס הסכום</span><x-o>1</x-o></li><li><span>איפוס מונה הלולאה</span><x-o>1</x-o></li><li><span>בדיקת תנאי הלולאה, כולל הבדיקה האחרונה שנכשלת</span><x-o>n + 1</x-o></li><li><span>קידום המונה</span><x-o>n</x-o></li><li><span>הוספה לסכום</span><x-o>n</x-o></li><li><span>סך הכול</span><x-o>3n + 3</x-o></li></ul>
+<p>בספירה של צעדים בסיסיים התשובה פשוטה יותר: גוף הלולאה מתבצע <x-o>n</x-o> פעמים, ולכן יש <x-o>n</x-o> צעדים בסיסיים. ביחידה 3 נראה למה הספירה הפשוטה מספיקה.</p></div></div></div></div>
+<div class="band"><div><h2>בדיקה קצרה</h2><div data-quiz="counting"></div></div></div>
+<div class="band deep"><div class="next"><a class="btn" href="#input">חזרה ליחידה 1</a><a class="btn main" href="#growth">ליחידה 3</a></div></div>
+</section>
+
+<section data-v="growth">
+<style>
+#chart{width:100%;height:400px;display:block;direction:ltr}#chart text{font:600 15px "JetBrains Mono",monospace}
+.times{list-style:none;margin:20px 0 0;padding:0}.times li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.times li>:nth-child(2){direction:ltr;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}.times b{font-size:20px}.times .bad b{color:var(--rose)}.times .good b{color:var(--teal)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}.rules h3{color:var(--teal);margin-bottom:8px}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.times li{grid-template-columns:96px minmax(0,1fr);gap:2px 10px}.times li>:nth-child(3){grid-column:2;text-align:right}#chart{height:330px}}
+</style>
+<div class="top"><div><span class="unit">יחידה 3 מתוך 3</span><h1>יעילות - שיפור בקבוע וסדר גודל</h1><p>יש שיפור שחוסך תמיד אותו חלק מהעבודה, ויש שיפור שהולך ומתעצם ככל שהקלט גדל.</p></div><img src="img/tree.webp" alt="עץ בינרי של קוביות טורקיז זוהרות"></div>
+<div class="band"><div><h2>האם <x-o>n</x-o> ראשוני? שלוש דרכים לבדוק</h2><p>מחפשים מחלק של <x-o>n</x-o>. במקרה הגרוע <x-o>n</x-o> ראשוני, ואז בודקים את כל המועמדים. כאן <x-o>n</x-o> הוא המספר עצמו.</p>
+<div class="lab"><label for="pn">המספר הנבדק: <x-o id="pnv"></x-o></label><input type="range" id="pn" min="0" max="4" value="1" dir="ltr">
+<div class="pb"><div><b>כל המספרים עד <x-o>n - 1</x-o></b><span id="p1"></span></div><i id="w1"></i></div><div class="pb"><div><b>רק עד <x-o>n / 2</x-o>: שיפור בקבוע</b><span id="p2"></span></div><i id="w2"></i></div><div class="pb c"><div><b>רק עד <x-o>√n</x-o>: שיפור בסדר גודל</b><span id="p3"></span></div><i id="w3"></i></div>
+<p id="pmsg" aria-live="polite" style="margin:18px 0 0;font-weight:700"></p></div>
+<div class="rules"><div><h3>המקורי</h3><p>אם מחלק את <x-o>n</x-o>, הוא בין 2 ל־<x-o>n - 1</x-o>. מספר הצעדים הוא בערך <x-o>n</x-o>.</p><div data-code="p1"></div></div><div><h3>שיפור בקבוע</h3><p>אין ל־<x-o>n</x-o> מחלק גדול מ־<x-o>n / 2</x-o> פרט לעצמו. חסכנו חצי, תמיד חצי.</p><div data-code="p2"></div></div><div><h3>שיפור בסדר גודל</h3><p>אם <x-o>n = a × b</x-o>, אחד מהם לא גדול מ־<x-o>√n</x-o>. מספיק לבדוק עד אליו.</p><div data-code="p3"></div></div></div></div></div>
+<div class="band deep"><div class="two"><div><h2>למה משמיטים קבועים?</h2><p>ביחידה 2 ספרנו <x-o>3n + 3</x-o> פעולות. כשיש מיליון איברים, ה־<x-o>+3</x-o> זניח. גם המקדם 3 לא משנה את קצב הגדילה: קלט כפול יצריך בערך פי שניים צעדים.</p><p>לכן משמיטים קבועים וגורמים קטנים, ואומרים שסדר הגודל הוא <x-o>O(n)</x-o>, או בקיצור ליניארי.</p></div><div><h2>אז שיפור בקבוע חסר ערך?</h2><p>לא. תוכנית שרצה בחצי מהזמן היא תוכנית טובה יותר. אבל סדר הגודל שלה לא השתנה: גם <x-o>n</x-o> וגם <x-o>n / 2</x-o> הם <x-o>O(n)</x-o>, ובקלט גדול מספיק אלגוריתם מסדר גודל קטן יותר ינצח אותה.</p></div></div></div>
+<div class="band"><div class="two"><div><h2>ככל שהקו תלול יותר, האלגוריתם איטי יותר</h2><p>הציר האופקי הוא אורך הקלט, והאנכי הוא מספר הצעדים. בקלט של 11 איברים האלגוריתם הריבועי כבר עבר 100 צעדים, והלוגריתמי עוד לא הגיע ל־4.</p>
+<p><b>מהו לוגריתם?</b> <x-o>log n</x-o> הוא מספר הפעמים שאפשר לחלק את <x-o>n</x-o> ב־2 עד שמגיעים ל־1. למשל <x-o>16 → 8 → 4 → 2 → 1</x-o> הם ארבעה חילוקים, ולכן <x-o>log 16 = 4</x-o>.</p></div><svg id="chart" role="img" aria-label="גרף מספר הצעדים לפי אורך הקלט עבור שישה סדרי גודל"></svg></div></div>
+<div class="band deep"><div><h2>כמה זמן נחכה?</h2><p>נניח מחשב שמבצע מיליון צעדים בשנייה. הגדילו את הקלט.</p><div class="lab"><label for="gn">אורך הקלט: <x-o id="gnv"></x-o></label><input type="range" id="gn" min="0" max="5" value="3" dir="ltr"><ul class="times" id="times" aria-live="polite"></ul></div></div></div>
+<div class="band"><div><h2>שלושה כללים לזיהוי סדר גודל מתוך קוד</h2><div class="rules">
+<div><h3>זה אחר זה: מחברים</h3><p>שתי לולאות נפרדות הן <x-o>n + n = 2n</x-o>. הקבוע נשמט ונשאר <x-o>O(n)</x-o>.</p><div data-code="seq"></div></div>
+<div><h3>זה בתוך זה: כופלים</h3><p>לכל סיבוב חיצוני יש <x-o>n</x-o> סיבובים פנימיים, ולכן <x-o>O(n²)</x-o>.</p><div data-code="nest"></div></div>
+<div><h3>חוצים בכל סיבוב: לוגריתם</h3><p>הבעיה מתכווצת לחצי בכל צעד, ולכן <x-o>O(log n)</x-o>.</p><div data-code="half"></div></div></div></div></div>
+<div class="band deep"><div><h2>בדיקה קצרה</h2><div data-quiz="growth"></div></div></div>
+<div class="band"><div><h2>דוגמאות ותרגול ליחידה 3</h2><div class="manga"><a href="#searching"><img src="img/tree.webp" alt=""><span><b>חיפוש</b>סדרתי מול בינרי</span></a><a href="#sorting"><img src="img/blocks.webp" alt=""><span><b>מיון</b>בועות מול מיזוג</span></a><a href="#practice"><img src="img/castle.webp" alt=""><span><b>אתגר</b>שמונה קטעי קוד ושאלת מבחן</span></a></div></div></div>
+<div class="band"><div class="next"><a class="btn" href="#counting">חזרה ליחידה 2</a><a class="btn" href="#contents">ליחידות הלימוד</a></div></div>
+</section>
+
+<section data-v="searching">
+<style>
+.arr{direction:ltr;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-block:12px 22px}
+.arr button{min-height:44px;padding:0;font:600 15px "JetBrains Mono",monospace;border-width:2px;border-radius:4px;border-color:#c98d2c;background:#5a3f16;color:#ffe9b0}
+.arr.b button{border-color:#2f9fa3;background:#124a55;color:#d3fffd}
+.arr button.out{opacity:.28}.arr button.seen{background:#c98d2c;color:#1b1405}.arr.b button.seen{background:#5fe3e0;color:#062a2d;opacity:1}
+.arr button.hit{background:#fff;color:#111;border-color:#fff;opacity:1;box-shadow:0 0 0 3px var(--rose)}
+.arr button.aim{outline:3px dashed var(--rose);outline-offset:-5px}
+.race{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.race output{font-weight:700;font-size:20px}.race.g output{color:var(--gold)}.race.c output{color:var(--teal)}
+#smsg{min-height:28px;font-weight:700;margin:0}
+.vs{display:grid;gap:18px;margin-top:20px}.vs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;gap:10px}.vs b{font:900 clamp(20px,3.6vw,40px)/1.1 "Frank Ruhl Libre",serif;overflow-wrap:normal}.vs b:nth-child(2){color:var(--gold)}.vs b:nth-child(3){color:var(--teal)}
+</style>
+<div class="top"><div><h1>חיפוש במערך</h1><p>שביל הזהב עובר תא אחר תא. עץ הטורקיז מוחק חצי מהאפשרויות בכל מבט.</p></div><img src="img/tree.webp" alt="עץ בינרי של קוביות טורקיז זוהרות"></div>
+<div class="band"><div><h2>מרוץ: סדרתי מול בינרי</h2><p>המערך ממוין ויש בו 31 מספרים. לחצו על מספר כדי לבחור מה לחפש, והריצו.</p>
+<div class="lab"><div class="race g"><h3>חיפוש סדרתי</h3><output id="so1"></output></div><div class="arr" id="a1"></div><div class="race c"><h3>חיפוש בינרי</h3><output id="so2"></output></div><div class="arr b" id="a2"></div>
+<div class="row"><button class="main" id="srun">הרצה</button><button id="sstep">צעד אחד</button><button id="smiss">חיפוש מספר שלא קיים</button></div><p id="smsg" aria-live="polite" style="margin-top:14px"></p></div></div></div>
+<div class="band deep"><div><h2>שני האלגוריתמים בקוד</h2><div class="two"><div><h3>סדרתי: <x-o>O(n)</x-o></h3><p style="margin-top:8px">עובד על כל מערך, גם לא ממוין. במקרה הגרוע האיבר בסוף או לא קיים, ועוברים על כולם.</p><div data-code="linear"></div></div>
+<div><h3>בינרי: <x-o>O(log n)</x-o></h3><p style="margin-top:8px"><b>עובד רק על מערך ממוין.</b> משווים לאמצע וזורקים את החצי שהמספר לא יכול להיות בו.</p><div data-code="binary"></div></div></div></div></div>
+<div class="band"><div><h2>המקרה הגרוע ביותר, במספרים</h2><div class="vs"><div><span>גודל המערך</span><span>בדיקות בסדרתי</span><span>בדיקות בבינרי</span></div><div><b>1,000</b><b>1,000</b><b>10</b></div><div><b>1,000,000</b><b>1,000,000</b><b>20</b></div></div>
+<div class="say"><img src="img/girl.webp" alt="התלמידה"><p>אז תמיד כדאי למיין קודם ואז לחפש בינרי?</p></div><div class="say t"><img src="img/teacher.webp" alt="המורה"><p>לא תמיד. המיון עצמו עולה <x-o>O(n log n)</x-o>, יותר מחיפוש סדרתי אחד. זה משתלם כשמחפשים באותו מערך פעמים רבות.</p></div></div></div>
+<div class="band deep"><div><h2>בדיקה קצרה</h2><div data-quiz="searching"></div></div></div>
+<div class="band"><div class="next"><a class="btn" href="#growth">חזרה ליחידה 3</a><a class="btn main" href="#sorting">הלאה: מיון</a></div></div>
+</section>
+
+<section data-v="sorting">
+<style>
+.bars{direction:ltr;display:flex;align-items:flex-end;gap:2px;height:210px;background:var(--deep);padding:8px;margin-block:10px 8px;border-radius:6px}.bars i{flex:1;background:#d99c35;border-radius:2px 2px 0 0}.bars.c i{background:#3fb9bb}.bars i.x{background:#fff}
+</style>
+<div class="top"><div><h1>מיון מערך</h1><p>אותה משימה ואותו מערך, אבל מספר פעולות שונה לגמרי.</p></div><img src="img/blocks.webp" alt="קוביות זהב מסודרות על דפי ספר"></div>
+<div class="band"><div><h2>מרוץ: בועות מול מיזוג</h2><p>שני האלגוריתמים מבצעים פעולות באותו קצב. נספרות השוואות, החלפות והעתקות של איברים.</p>
+<div class="lab"><div class="two"><div><div class="race g"><h3>מיון בועות</h3><output id="mo1"></output></div><div class="bars" id="b1"></div></div><div><div class="race c"><h3>מיון מיזוג</h3><output id="mo2"></output></div><div class="bars c" id="b2"></div></div></div>
+<label for="mn" style="margin-top:14px">מספר האיברים: <x-o id="mnv"></x-o></label><input type="range" id="mn" min="8" max="64" step="8" value="32" dir="ltr"><div class="row"><button class="main" id="mrun">הרצה</button><button id="mmix">ערבוב מחדש</button></div><p id="mmsg" aria-live="polite" style="margin:14px 0 0;font-weight:700;min-height:28px"></p></div></div></div>
+<div class="band deep"><div><h2>איך כל אחד עובד</h2><div class="two"><div><h3>בועות: <x-o>O(n²)</x-o></h3><p style="margin-top:8px">משווים שכנים ומחליפים אם הסדר הפוך. בסוף כל מעבר האיבר הגדול ביותר צף למקומו. לולאה בתוך לולאה: <x-o>(n-1) + (n-2) + ... + 1 = n(n-1)/2</x-o> השוואות.</p><div data-code="bubble"></div></div>
+<div><h3>מיזוג: <x-o>O(n log n)</x-o></h3><p style="margin-top:8px">חוצים את המערך עד שנשארים איברים בודדים, וממזגים בחזרה חצאים ממוינים. יש <x-o>log n</x-o> רמות של חצייה, ובכל רמה <x-o>n</x-o> העתקות. המחיר: מערך עזר בגודל <x-o>n</x-o>.</p><div data-code="merge"></div></div></div></div></div>
+<div class="band"><div><h2>בדיקה קצרה</h2><div data-quiz="sorting"></div></div></div>
+<div class="band deep"><div class="next"><a class="btn" href="#searching">חזרה: חיפוש</a><a class="btn main" href="#practice">הלאה: האתגר</a></div></div>
+</section>
+
+<section data-v="practice">
+<style>
+.q{border-top:2px solid var(--line);padding-block:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:start}.q.solo{grid-template-columns:minmax(0,1fr);border:0;padding-block:8px}.q .code{margin:0}
+.q h3{margin-bottom:14px}.q .row button{color:var(--ink);border-color:var(--line);background:var(--lift);text-align:start}.q .row button.l{padding-inline:12px;direction:ltr;font-family:"JetBrains Mono",monospace;font-size:16px}
+.q .row button.ok{background:var(--teal);color:#04282b;border-color:var(--teal)}.q .row button.no{border-color:var(--rose);color:var(--rose)}.q .row button:disabled{cursor:default}
+.why{margin:14px 0 0;padding:12px 16px;background:var(--paper);color:#17203a;border-radius:16px}.why x-o{color:#8a2440}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:44px;padding-block:8px}
+@media(max-width:760px){.q{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--wine);text-align:center;padding:26px 16px}footer p{margin:auto}
+</style>
+<div class="top"><div><h1>האתגר</h1><p>קראו את הקוד, הניחו שאורך הקלט הוא <x-o>n</x-o>, וקבעו את היעילות במקרה הגרוע.</p></div><img src="img/castle.webp" alt="ארמון מואר בלילה מעל המים"></div>
+<div class="band"><div><div class="race g"><h2>מהי היעילות?</h2><output id="score" aria-live="polite"></output></div><div data-quiz="practice" style="margin-top:20px"></div><button id="reset">איפוס כל התשובות</button></div></div>
+<div class="band deep"><div><h2>שאלת מבחן: זוג עם סכום נתון</h2><div class="two"><div><p>נתון מערך <b>ממוין</b> של <x-o>n</x-o> מספרים שלמים ומספר <x-o>k</x-o>. הפעולה שלפניכם מחזירה אמת אם יש במערך שני איברים שסכומם <x-o>k</x-o>.</p><p>א. מהי יעילות הפעולה? נמקו.<br>ב. כתבו פעולה שמבצעת אותה משימה ביעילות <x-o>O(n)</x-o>.</p><div data-code="pair"></div></div>
+<div><details><summary>רמז</summary><p>המערך ממוין. מה אפשר להסיק אם סכום האיבר הקטן ביותר והגדול ביותר גדול מ־<x-o>k</x-o>?</p></details>
+<details><summary>פתרון מלא</summary><p>א. שתי לולאות מקוננות עוברות על כל הזוגות. במקרה הגרוע אין זוג מתאים ויש <x-o>n(n-1)/2</x-o> בדיקות, ולכן <x-o>O(n²)</x-o>.</p><p>ב. שני מצביעים, אחד בכל קצה. סכום קטן מדי מקדם את השמאלי, וסכום גדול מדי מסיג את הימני. בכל סיבוב המרחק ביניהם קטן ב־1, ולכן יש לכל היותר <x-o>n-1</x-o> סיבובים.</p><div data-code="pair2"></div></details></div></div></div></div>
+<div class="band"><div class="next"><a class="btn" href="#sorting">חזרה: מיון</a><a class="btn main" href="#contents">ליחידות הלימוד</a></div></div>
+</section>
+</main>
+<footer><p>יעילות אלגוריתמים · אתר לימוד במדעי המחשב לתיכון</p></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=n=>n.toLocaleString('en-US');
+
+/* ---------- קטעי קוד. שורה שמתחילה ב-* מסומנת. C# נגזר מ-Java ---------- */
+const CODE={
+p1:[`for (int i = 2; i < n; i++)
+    if (n % i == 0)
+        return false;
+return true;`,`for i in range(2, n):
+    if n % i == 0:
+        return False
+return True`],
+p2:[`for (int i = 2; i <= n / 2; i++)
+    if (n % i == 0)
+        return false;
+return true;`,`for i in range(2, n // 2 + 1):
+    if n % i == 0:
+        return False
+return True`],
+p3:[`for (int i = 2; i * i <= n; i++)
+    if (n % i == 0)
+        return false;
+return true;`,`i = 2
+while i * i <= n:
+    if n % i == 0:
+        return False
+    i += 1
+return True`],
+one:[`*int first = arr[0];`,`*first = arr[0]`],
+loop:[`for (int i = 0; i < n; i++)
+{
+*    count++;
+}`,`for i in range(n):
+*    count += 1`],
+nest:[`for (int i = 0; i < n; i++)
+{
+    for (int j = 0; j < n; j++)
+    {
+*        count++;
+    }
+}`,`for i in range(n):
+    for j in range(n):
+*        count += 1`],
+sum:[`int sum = 0;
+for (int i = 0; i < arr.length; i++)
+{
+    sum += arr[i];
+}`,`total = 0
+i = 0
+while i < len(arr):
+    total += arr[i]
+    i += 1`],
+seq:[`for (int i = 0; i < n; i++)
+    count++;
+
+for (int j = 0; j < n; j++)
+    count++;`,`for i in range(n):
+    count += 1
+
+for j in range(n):
+    count += 1`],
+half:[`while (n > 1)
+{
+    n = n / 2;
+    count++;
+}`,`while n > 1:
+    n = n // 2
+    count += 1`],
+linear:[`public static int linear(int[] arr, int x)
+{
+    for (int i = 0; i < arr.length; i++)
+    {
+        if (arr[i] == x)
+            return i;
+    }
+    return -1;
+}`,`def linear(arr, x):
+    for i in range(len(arr)):
+        if arr[i] == x:
+            return i
+    return -1`],
+binary:[`public static int binary(int[] arr, int x)
+{
+    int low = 0, high = arr.length - 1;
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == x)
+            return mid;
+        if (arr[mid] < x)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;
+}`,`def binary(arr, x):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == x:
+            return mid
+        if arr[mid] < x:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1`],
+bubble:[`public static void bubbleSort(int[] arr)
+{
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - 1 - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}`,`def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]`],
+merge:[`public static void mergeSort(int[] a, int low, int high)
+{
+    if (low >= high)
+        return;
+    int mid = (low + high) / 2;
+    mergeSort(a, low, mid);
+    mergeSort(a, mid + 1, high);
+    merge(a, low, mid, high);
+}
+
+public static void merge(int[] a, int low, int mid, int high)
+{
+    int[] help = new int[high - low + 1];
+    int i = low, j = mid + 1;
+    for (int k = 0; k < help.length; k++)
+    {
+        if (j > high || (i <= mid && a[i] <= a[j]))
+            help[k] = a[i++];
+        else
+            help[k] = a[j++];
+    }
+    for (int k = 0; k < help.length; k++)
+        a[low + k] = help[k];
+}`,`def merge_sort(a):
+    if len(a) <= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    return result + left[i:] + right[j:]`],
+pair:[`public static boolean hasPair(int[] arr, int k)
+{
+    for (int i = 0; i < arr.length; i++)
+        for (int j = i + 1; j < arr.length; j++)
+            if (arr[i] + arr[j] == k)
+                return true;
+    return false;
+}`,`def has_pair(arr, k):
+    for i in range(len(arr)):
+        for j in range(i + 1, len(arr)):
+            if arr[i] + arr[j] == k:
+                return True
+    return False`],
+pair2:[`public static boolean hasPair(int[] arr, int k)
+{
+    int left = 0, right = arr.length - 1;
+    while (left < right)
+    {
+        int sum = arr[left] + arr[right];
+        if (sum == k)
+            return true;
+        if (sum < k)
+            left++;
+        else
+            right--;
+    }
+    return false;
+}`,`def has_pair(arr, k):
+    left, right = 0, len(arr) - 1
+    while left < right:
+        s = arr[left] + arr[right]
+        if s == k:
+            return True
+        if s < k:
+            left += 1
+        else:
+            right -= 1
+    return False`],
+q1:[`for (int i = 0; i < n; i += 2)
+    count++;`,`for i in range(0, n, 2):
+    count += 1`],
+q2:[`for (int i = 0; i < 1000; i++)
+    count++;`,`for i in range(1000):
+    count += 1`],
+q3:[`for (int i = 1; i < n; i *= 2)
+    count++;`,`i = 1
+while i < n:
+    count += 1
+    i *= 2`],
+q4:[`for (int i = 0; i < n; i++)
+    for (int j = i; j < n; j++)
+        count++;`,`for i in range(n):
+    for j in range(i, n):
+        count += 1`],
+q5:[`for (int i = 0; i < n; i++)
+    for (int j = 0; j < 10; j++)
+        count++;`,`for i in range(n):
+    for j in range(10):
+        count += 1`],
+q6:[`for (int i = 0; i < n; i++)
+    for (int j = n; j > 1; j /= 2)
+        count++;`,`for i in range(n):
+    j = n
+    while j > 1:
+        count += 1
+        j //= 2`],
+q7:[`// a, b: two arrays of length n
+for (int i = 0; i < n; i++)
+    if (linear(b, a[i]) != -1)
+        count++;`,`# a, b: two lists of length n
+for i in range(n):
+    if linear(b, a[i]) != -1:
+        count += 1`],
+q8:[`for (int i = 0; i < n; i++)
+    count++;
+
+for (int i = 0; i < n; i++)
+    for (int j = 0; j < n; j++)
+        count++;`,`for i in range(n):
+    count += 1
+
+for i in range(n):
+    for j in range(n):
+        count += 1`]};
+const cs=s=>s.replace(/\.length/g,'.Length').replace(/\bboolean\b/g,'bool').replace(/\b(linear|binary|bubbleSort|mergeSort|merge|hasPair)\(/g,(_,w)=>w[0].toUpperCase()+w.slice(1)+'(');
+let lang=store.get('eff-lang','java');if(!['java','cs','py'].includes(lang))lang='java';
+const drawCode=el=>{const c=CODE[el.dataset.code],t=lang=='py'?c[1]:lang=='cs'?cs(c[0]):c[0];
+ el.innerHTML=`<div class="code"><div>${[['java','Java'],['cs','C#'],['py','Python']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${k==lang}">${n}</button>`).join('')}</div><pre tabindex="0"><code>${t.split('\n').map(l=>l[0]=='*'?`<span class="${el.id=='ccode'?'hot':''}">${esc(l.slice(1))}</span>`:`<span>${esc(l)||' '}</span>`).join('')}</code></pre></div>`};
+const allCode=()=>$$('[data-code]').forEach(drawCode);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const box=b.closest('[data-code]'),y=box.getBoundingClientRect().top;lang=b.dataset.lang;store.set('eff-lang',lang);allCode();scrollBy(0,box.getBoundingClientRect().top-y);box.querySelector(`[data-lang=${lang}]`).focus({preventScroll:true})});
+
+/* ---------- שאלות ---------- */
+const O=['O(1)','O(log n)','O(n)','O(n log n)','O(n²)'];
+const o=s=>`<x-o>${s}</x-o>`;
+const QUIZ={
+input:[{id:'i1',t:'פעולה מקבלת מערך ובו ציונים של 50 תלמידים, כל ציון בין 0 ל־100. מהו אורך הקלט?',opts:['50','100','סכום הציונים','הציון הגבוה ביותר'],a:0,w:'במערך אורך הקלט הוא מספר האיברים. ערכי הציונים לא משנים אותו.'},
+{id:'i2',t:`פעולה עוברת פעם אחת על מערך באורך ${o('n')} ופעם אחת על מערך אחר באורך ${o('m')}. במה תלוי מספר הצעדים?`,opts:['רק ב־n','רק ב־m','ב־n + m','ב־n × m'],a:2,w:'יש שני קלטים, והמעברים מתבצעים זה אחר זה. לכן מחברים את האורכים.'}],
+counting:[{id:'b1',t:`מה מהבאים הוא <b>לא</b> פעולת יסוד?`,opts:['גישה לתא במערך','השוואה בין שני מספרים','חיפוש מספר במערך באורך n','חיבור שני מספרים'],a:2,w:`החיפוש עלול לעבור על כל ${o('n')} האיברים, ולכן זמן הביצוע שלו תלוי באורך הקלט.`},
+{id:'b2',t:`לולאה רצה ${o('n')} פעמים, ובגוף שלה 4 פעולות יסוד. כמה צעדים בסיסיים מתבצעים, אם גוף הלולאה הוא צעד בסיסי?`,opts:['4','n','n + 4','n⁴'],a:1,w:`כל סיבוב הוא צעד בסיסי אחד, ולכן יש ${o('n')} צעדים. בפעולות יסוד מדובר ב־${o('4n')} בגוף הלולאה.`}],
+growth:[{id:'g0',t:'אלגוריתם שביצע 6n צעדים שופר, ועכשיו הוא מבצע 2n צעדים. איזה שיפור זה?',opts:['שיפור בקבוע','שיפור בסדר גודל','אין שיפור'],a:0,w:`הוא מהיר פי 3 בכל אורך קלט, אבל שתי הגרסאות הן ${o('O(n)')}.`},{id:'c1',t:`אלגוריתם מבצע ${o('5n + 20')} פעולות. מהי היעילות שלו?`,opts:['O(1)','O(n)','O(5n + 20)','O(n²)'],a:1,w:`משמיטים את הקבוע 20 ואת המקדם 5. מה שקובע הוא ש־${o('n')} מופיע בחזקה ראשונה.`},{id:'g1',t:`באלגוריתם שיעילותו ${o('O(n²)')} הכפלנו את אורך הקלט פי 10. פי כמה בערך גדל מספר הצעדים?`,opts:['פי 10','פי 20','פי 100','פי 1,000'],a:2,w:`${o('(10n)² = 100n²')}, ולכן בערך פי 100.`}],
+searching:[{id:'s1',t:'נתון מערך לא ממוין, ומחפשים בו מספר פעם אחת בלבד. מה הבחירה היעילה?',opts:['חיפוש בינרי ישירות על המערך','חיפוש סדרתי','מיון מיזוג ואז חיפוש בינרי','מיון בועות ואז חיפוש בינרי'],a:1,w:`חיפוש סדרתי עולה ${o('O(n)')}. כל מיון שלמדנו יקר יותר, וחיפוש בינרי על מערך לא ממוין עלול לפספס את המספר.`}],
+sorting:[{id:'m1',t:'למה מספר רמות החצייה במיון מיזוג הוא לוגריתמי?',opts:['כי בכל רמה יש פחות איברים','כי אורך הקטעים קטן פי 2 בכל רמה','כי משתמשים במערך עזר','כי המערך כבר ממוין בחלקו'],a:1,w:`אחרי ${o('log n')} חציות מגיעים לקטעים באורך 1. בכל רמה עדיין מטפלים בכל ${o('n')} האיברים, ולכן כופלים.`}],
+practice:[
+{id:'q1',a:2,w:`הלולאה רצה ${o('n/2')} פעמים. חצי הוא מקדם קבוע, ולכן ${o('O(n)')}.`},
+{id:'q2',a:0,w:`תמיד 1,000 סיבובים, בלי קשר ל־${o('n')}. מספר קבוע של צעדים הוא ${o('O(1)')}.`},
+{id:'q3',a:1,w:`${o('i')} מוכפל ב־2 בכל סיבוב, אז אחרי ${o('log n')} סיבובים בערך הוא מגיע ל־${o('n')}.`},
+{id:'q4',a:4,w:`הסכום הוא ${o('n + (n-1) + ... + 1 = n(n+1)/2')}. הגורם הגדול הוא ${o('n²')}.`},
+{id:'q5',a:2,w:`הלולאה הפנימית רצה תמיד 10 פעמים. סך הכול ${o('10n')}. קינון לא תמיד אומר ריבועי.`},
+{id:'q6',a:3,w:`${o('n')} סיבובים חיצוניים, ובכל אחד ${o('log n')} סיבובים פנימיים.`},
+{id:'q7',a:4,w:`הפעולה ${o('linear')} היא חיפוש סדרתי שעולה ${o('O(n)')}, והיא נקראת ${o('n')} פעמים. לולאה יכולה להסתתר בתוך פעולה.`},
+{id:'q8',a:4,w:`${o('n + n²')}. כשמחברים, הגורם הגדול קובע.`}]};
+let ans=store.get('eff-answers',{});
+const drawQuiz=el=>{const k=el.dataset.quiz;el.innerHTML=QUIZ[k].map((q,i)=>{const op=q.opts||O,p=ans[q.id],done=p!=null;
+ return `<div class="q ${q.t?'solo':''}">${q.t?'':`<div data-code="${q.id}"></div>`}<div><h3>${q.t||'קטע '+(i+1)}</h3><div class="row">${op.map((t,j)=>`<button data-q="${q.id}" data-j="${j}" class="${/^O\(/.test(t)?'l':''} ${done&&j==q.a?'ok':done&&j==p?'no':''}" ${done?'disabled':''}>${t}</button>`).join('')}</div>${done?`<p class="why" role="status"><b>${p==q.a?'נכון!':'לא בדיוק.'}</b> ${q.w}</p>`:''}</div></div>`}).join('');
+ el.querySelectorAll('[data-code]').forEach(drawCode);score()};
+const score=()=>{const P=QUIZ.practice,d=P.filter(q=>ans[q.id]!=null);$('#score').textContent=d.length?`${d.filter(q=>ans[q.id]==q.a).length} נכונות מתוך ${d.length} שנענו`:'8 שאלות'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.j;store.set('eff-answers',ans);drawQuiz(b.closest('[data-quiz]'))});
+$('#reset').onclick=()=>{ans={};store.set('eff-answers',ans);$$('[data-quiz]').forEach(drawQuiz)};
+
+/* ---------- ספירת צעדים ---------- */
+let cur='loop';
+const count=()=>{const n=+$('#cn').value,t=cur=='one'?1:cur=='loop'?n:n*n;$('#cnv').textContent='n = '+n;$('#ccount').textContent=t;
+ $('#cnote').innerHTML=cur=='one'?'צעד בסיסי אחד, בכל אורך קלט':cur=='loop'?`${o('n')} צעדים בסיסיים`:`${o('n × n = n²')} צעדים בסיסיים`;
+ const g=$('#cubes');g.style.gridTemplateColumns=`repeat(${cur=='one'?1:n},minmax(0,${cur=='one'?110:Math.min(80,Math.floor(400/n))}px))`;g.innerHTML='<svg viewBox="0 0 40 44"><use href="#cube"/></svg>'.repeat(t)};
+const tab=c=>{cur=c;$$('#ctabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));const el=$('#ccode');el.dataset.code=c;drawCode(el);count()};
+$('#ctabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.c)};$('#cn').oninput=count;
+
+/* ---------- אורך קלט ---------- */
+const IN={arr:['איברי המערך, מופרדים בפסיקים','4, 8, 15, 16, 23, 42'],str:['המחרוזת','algorithm'],mat:['שורות × עמודות','3 x 5'],num:['המספר','4096']};
+let iv={...Object.fromEntries(Object.entries(IN).map(([k,v])=>[k,v[1]])),...store.get('eff-input',{})},ik='arr';
+const inp=()=>{const v=$('#ival').value;iv[ik]=v;store.set('eff-input',iv);let out='',cells=[],ex='';
+ if(ik=='arr'){cells=v.split(/[,،]/).map(x=>x.trim()).filter(Boolean);out='n = '+cells.length;ex='אורך הקלט הוא מספר האיברים. נסו להחליף מספר קטן במספר ענק: האורך לא ישתנה.'}
+ if(ik=='str'){cells=[...v];out='n = '+cells.length;ex='אורך הקלט הוא מספר התווים, כולל רווחים.'}
+ if(ik=='mat'){const m=v.match(/(\d+)\D+(\d+)/);if(m){const a=Math.min(+m[1],1000),b=Math.min(+m[2],1000);out=a+' × '+b+' = '+fmt(a*b);cells=Array(Math.min(a*b,60)).fill('');ex='כדי לעבור על כל התאים צריך שורות כפול עמודות צעדים. במערך ריבועי של '+o('n × n')+' אלה '+o('n²')+' תאים.'+(a*b>60?' מוצגים 60 התאים הראשונים.':'')}else{out='?';ex='כתבו שני מספרים, למשל '+o('3 x 5')+'.'}}
+ if(ik=='num'){if(/^\d{1,12}$/.test(v.trim())){const t=String(+v);out='n = '+fmt(+t);cells=[...t];ex=`תלוי באלגוריתם. לולאה מ־1 עד המספר תרוץ ${fmt(+t)} פעמים. לולאה שעוברת על הספרות תרוץ ${t.length} פעמים בלבד.`}else{out='?';ex='כתבו מספר שלם וחיובי, עד 12 ספרות.'}}
+ $('#iout').textContent=out;$('#iexp').innerHTML=ex;$('#cells').replaceChildren(...cells.map(c=>{const e=document.createElement('span');e.textContent=c==' '?'␣':c;return e}))};
+const itab=k=>{ik=k;$$('#itabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==k));$('#ilab').textContent=IN[k][0];$('#ival').value=iv[k];inp()};
+$('#itabs').onclick=e=>{const b=e.target.closest('button');if(b)itab(b.dataset.i)};$('#ival').oninput=inp;
+
+/* ---------- שיפור בקבוע מול סדר גודל ---------- */
+const PR=[101,1009,10007,100003,1000003];
+const prime=()=>{const n=PR[$('#pn').value],v=[n-2,Math.floor(n/2)-1,Math.floor(Math.sqrt(n))-1];$('#pnv').textContent='n = '+fmt(n);v.forEach((x,i)=>{$('#p'+(i+1)).textContent=fmt(x)+' צעדים';$('#w'+(i+1)).style.width=x/v[0]*100+'%'});
+ $('#pmsg').textContent=`השיפור בקבוע חוסך בערך פי 2. השיפור בסדר גודל חוסך כאן בערך פי ${fmt(Math.round(v[0]/v[2]))}.`};
+$('#pn').oninput=prime;
+
+/* ---------- גרף ---------- */
+const F=[['O(1)',n=>1,'#ffffff'],['O(log n)',n=>Math.log2(n),'#5fe3e0'],['O(n)',n=>n,'#f3c65d'],['O(n log n)',n=>n*Math.log2(n),'#ffa45e'],['O(n²)',n=>n*n,'#ff8fa0'],['O(2ⁿ)',n=>2**n,'#c9a5ff']];
+const chart=()=>{const s=$('#chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=36,B=H-44,T=50,R=W-92,X=n=>L+n/50*(R-L),Y=v=>B-v/100*(B-T);let h='';
+ for(const v of[0,50,100])h+=`<path d="M${L} ${Y(v)}H${R}" stroke="#3a4c78"/><text x="${L-6}" y="${Y(v)+5}" fill="#bfc8dd" text-anchor="end">${v}</text>`;
+ for(const v of[10,30,50])h+=`<text x="${X(v)}" y="${B+20}" fill="#bfc8dd" text-anchor="middle">${v}</text>`;
+ h+=`<text x="${(L+R)/2}" y="${H-4}" fill="#bfc8dd" text-anchor="middle">n</text>`;
+ for(const[l,f,c]of F){let d='',n=1;for(;n<=50&&f(n)<=100;n+=.1)d+=(d?'L':'M')+X(n).toFixed(1)+' '+Y(f(n)).toFixed(1);h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`}
+ const lab=(i,x,y,a)=>h+=`<text x="${x}" y="${y}" fill="${F[i][2]}" text-anchor="${a}">${F[i][0]}</text>`;
+ lab(5,X(6.6),T-28,'middle');lab(4,X(10)+4,T-8,'start');lab(3,X(23)+6,T-8,'start');lab(2,R+8,Y(50)+5,'start');lab(1,R+8,Y(5.6)-3,'start');lab(0,R+8,Y(1)+7,'start');
+ s.innerHTML=h};
+const roChart=new ResizeObserver(chart);roChart.observe($('#chart'));
+
+const NS=[10,100,1e3,1e4,1e5,1e6];
+const dur=s=>{const f=x=>x>=1e6?'כ־'+fmt(Math.round(x/1e6))+' מיליון':x>=100?fmt(Math.round(x)):String(+x.toFixed(1));
+ if(s>4.35e17)return'יותר מגיל היקום';if(s<1e-3)return f(s*1e6)+' מיליוניות השנייה';if(s<1)return f(s*1e3)+' אלפיות השנייה';if(s<60)return s==1?'שנייה אחת':f(s)+' שניות';if(s<3600)return f(s/60)+' דקות';if(s<86400)return f(s/3600)+' שעות';return f(s/86400)+' ימים'};
+const times=()=>{const n=NS[$('#gn').value];$('#gnv').textContent='n = '+fmt(n);
+ $('#times').innerHTML=F.map(([l,f])=>{const v=Math.ceil(f(n)),t=v/1e6;return`<li class="${t<1.01?'good':t>60?'bad':''}">${o(l)}<span>${v<1e15?fmt(v):n==100?'≈ 1.27 × 10³⁰':'2^'+fmt(n)}</span><b>${l=='O(1)'?'מיליונית שנייה אחת':dur(t)}</b></li>`}).join('')};
+$('#gn').oninput=times;
+
+/* ---------- חיפוש ---------- */
+const A=[3,5,8,12,14,17,21,23,26,30,33,35,38,41,44,47,52,55,58,61,64,68,71,73,77,80,84,87,90,94,98];
+let aim=87,S,timer;
+const setS=()=>{clearInterval(timer);timer=0;S={i:-1,d1:0,lo:0,hi:30,mid:-1,c:0,d2:0,seen:[]};$('#smsg').textContent=A.includes(aim)?`מחפשים את ${aim}`:`מחפשים את ${aim}, שלא נמצא במערך`;drawS()};
+const drawS=()=>{const mk=(cls)=>A.map((v,i)=>`<button data-x="${v}" class="${cls(v,i)} ${v==aim?'aim':''}" aria-label="חיפוש ${v}">${v}</button>`).join('');
+ const f=document.activeElement?.dataset?.x,p=document.activeElement?.closest?.('.arr')?.id;
+ $('#a1').innerHTML=mk((v,i)=>i==S.i&&S.d1==1?'hit':i<=S.i?'seen':'');
+ $('#a2').innerHTML=mk((v,i)=>i==S.mid&&S.d2==1?'hit':S.seen.includes(i)?'seen':i<S.lo||i>S.hi?'out':'');
+ if(p&&f)$(`#${p} [data-x="${f}"]`)?.focus({preventScroll:true});
+ $('#so1').textContent=(S.i+1)+' בדיקות'+(S.d1?' · סיים':'');$('#so2').textContent=S.c+' בדיקות'+(S.d2?' · סיים':'')};
+const stepS=()=>{if(!S.d1){S.i++;if(A[S.i]==aim)S.d1=1;else if(S.i==30)S.d1=2}
+ if(!S.d2){S.mid=(S.lo+S.hi)>>1;S.seen.push(S.mid);S.c++;if(A[S.mid]==aim)S.d2=1;else{A[S.mid]<aim?S.lo=S.mid+1:S.hi=S.mid-1;if(S.lo>S.hi)S.d2=2}}
+ drawS();if(S.d1&&S.d2){clearInterval(timer);timer=0;const a=S.i+1,b=S.c;$('#smsg').textContent=`סדרתי: ${a}, בינרי: ${b}. `+(a<b?'הפעם הסדרתי ניצח, כי המספר נמצא ממש בהתחלה. במקרה הגרוע זה לא קורה.':a==b?'תיקו! ומה יקרה עם מספר בסוף המערך?':'הבינרי ניצח. לכל מספר במערך הזה הוא צריך 5 בדיקות לכל היותר.')}};
+$$('.arr').forEach(el=>el.onclick=e=>{const b=e.target.closest('button');if(b){aim=+b.dataset.x;setS()}});
+$('#srun').onclick=()=>{if(timer)return;setS();timer=setInterval(stepS,280)};
+$('#sstep').onclick=()=>{clearInterval(timer);timer=0;if(S.d1&&S.d2)setS();stepS()};
+$('#smiss').onclick=()=>{aim=99;setS()};
+
+/* ---------- מיון: כל פעולה נרשמת מראש ומוצגת בקצב אחיד ---------- */
+let M,raf;
+const trace=(a,kind)=>{a=[...a];const ev=[],n=a.length;
+ if(kind=='bubble'){for(let i=0;i<n-1;i++)for(let j=0;j<n-1-i;j++){ev.push([j,j+1]);if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];ev.push([j,j+1,a[j],a[j+1]])}}}
+ else{const ms=(l,h)=>{if(l>=h)return;const m=(l+h)>>1;ms(l,m);ms(m+1,h);const t=[];let i=l,j=m+1;while(i<=m||j<=h){if(i<=m&&j<=h)ev.push([i,j]);t.push(j>h||(i<=m&&a[i]<=a[j])?a[i++]:a[j++]);ev.push([l+t.length-1,-1])}t.forEach((v,k)=>{a[l+k]=v;ev.push([l+k,-1,v])})};ms(0,n-1)}
+ return ev};
+const mix=()=>{cancelAnimationFrame(raf);raf=0;const n=+$('#mn').value;$('#mnv').textContent='n = '+n;const a=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}startM(a);$('#mmsg').textContent=''};
+const startM=a=>{M={src:a,s:[1,2].map(k=>({k,a:[...a],p:0,ev:trace(a,k==1?'bubble':'merge')}))};M.s.forEach(drawM)};
+const drawM=x=>{const e=x.p&&x.p<x.ev.length?x.ev[x.p-1]:[-1,-1];$('#b'+x.k).innerHTML=x.a.map((v,i)=>`<i class="${i==e[0]||i==e[1]?'x':''}" style="height:${v/x.a.length*100}%"></i>`).join('');$('#mo'+x.k).textContent=fmt(x.p)+' פעולות'+(x.p==x.ev.length?' · ממוין':'')};
+const tick=()=>{const sp=Math.max(1,Math.round(M.s[0].ev.length/420));let live=0;for(const x of M.s){for(let q=0;q<sp&&x.p<x.ev.length;q++){const e=x.ev[x.p++];if(e.length>2){x.a[e[0]]=e[2];if(e[1]>=0)x.a[e[1]]=e[3]}}drawM(x);if(x.p<x.ev.length)live=1}
+ if(live)raf=requestAnimationFrame(tick);else{raf=0;const[b,m]=M.s.map(x=>x.ev.length);$('#mmsg').textContent=b>m?`מיון הבועות ביצע פי ${(b/m).toFixed(1)} יותר פעולות. הגדילו את מספר האיברים והריצו שוב: הפער גדל.`:'בקלט כל כך קטן אין יתרון למיזוג. הגדילו את מספר האיברים ונסו שוב.'}};
+$('#mrun').onclick=()=>{if(raf)return;startM(M.src);$('#mmsg').textContent='';raf=requestAnimationFrame(tick)};$('#mmix').onclick=mix;$('#mn').oninput=mix;
+
+/* ---------- ניווט ---------- */
+const views=$$('[data-v]').map(s=>s.dataset.v);
+const route=()=>{let v=location.hash.slice(1);if(!views.includes(v))v='home';document.body.classList.toggle('cov',v=='home');$$('[data-v]').forEach(s=>s.classList.toggle('show',s.dataset.v==v));$$('nav a').forEach(a=>{if(a.hash=='#'+({searching:'growth',sorting:'growth',practice:'growth'}[v]||v)){a.setAttribute('aria-current','page');const n=$('nav'),r=a.getBoundingClientRect(),m=n.getBoundingClientRect();n.scrollLeft+=r.left+r.width/2-m.left-m.width/2}else a.removeAttribute('aria-current')});scrollTo(0,0)};
+document.body.classList.add('on');allCode();$$('[data-quiz]').forEach(drawQuiz);tab('loop');itab('arr');prime();times();setS();mix();
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
