@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>יעילות אלגוריתמים</title>
-<meta name="claude:search" content="Hebrew interactive learning site that opens on a full-screen illustrated cover, for high school computer science on algorithm efficiency and Big O. A units page links to three ClassE units with videos and practice. Extra explanation pages cover input length, elementary operations and basic steps, and constant-factor versus order-of-growth improvement. Students count loop steps, race linear against binary search, watch bubble sort against merge sort, and answer quizzes with code in Java, C# or Python. Illustrated anime fantasy academy look in night blue, gold and crystal teal.">
+<meta name="claude:search" content="Hebrew interactive learning site that opens on a full-screen illustrated cover, for high school computer science on algorithm efficiency and Big O. A units page links to three ClassE units with videos and practice. A 12-page comic reader sums up the material. Extra explanation pages cover input length, elementary operations and basic steps, and constant-factor versus order-of-growth improvement. Students count loop steps, race linear against binary search, watch bubble sort against merge sort, and answer quizzes with code in Java, C# or Python. Illustrated anime fantasy academy look.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -33,7 +33,7 @@ nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;padding:1
 nav span{flex:none;color:var(--ink);padding:12px 14px 12px 4px;margin-inline-start:10px;border-inline-start:2px solid var(--line)}nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
 .on [data-v]{display:none}.on [data-v].show{display:block}
 </style>
-<header><nav aria-label="פרקי האתר"><a href="#home">שער</a><a href="#contents">יחידות הלימוד</a><span>הסברים נוספים:</span><a href="#input">אורך קלט</a><a href="#counting">פעולות יסוד וצעד בסיסי</a><a href="#growth">שיפור בקבוע וסדר גודל</a></nav></header>
+<header><nav aria-label="פרקי האתר"><a href="#home">שער</a><a href="#contents">יחידות הלימוד</a><a href="#comic">קומיקס מסכם</a><span>הסברים נוספים:</span><a href="#input">אורך קלט</a><a href="#counting">פעולות יסוד וצעד בסיסי</a><a href="#growth">שיפור בקבוע וסדר גודל</a></nav></header>
 <main>
 
 <section data-v="home">
@@ -73,6 +73,38 @@ nav span{flex:none;color:var(--ink);padding:12px 14px 12px 4px;margin-inline-sta
 </div></div>
 <div class="drill"><div><h2>לומדים ומתרגלים ב־ClassE</h2><p>שלוש היחידות נפתחות בעמוד חדש.</p></div><a class="btn main" href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener">כניסה ליחידות הלימוד</a></div>
 </div>
+</section>
+
+<section data-v="comic">
+<style>
+.comic{padding-block:clamp(20px,3vw,36px)}.comic h1{font-size:clamp(30px,4vw,44px)}.comic p{margin:8px 0 18px;font-size:19px}
+.read{width:min(100%,max(340px,calc((100vh - 350px)*1.7778)));margin-inline:auto}
+#strip{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:4px solid var(--gold);border-radius:8px;background:var(--paper)}#strip::-webkit-scrollbar{display:none}
+#strip li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}#strip button{display:block;width:100%;padding:0;border:0;border-radius:0;cursor:zoom-in}#strip button:focus-visible{outline-offset:-6px}#strip img{width:100%;height:auto}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.turn output{font-weight:700;font-size:18px;white-space:nowrap}.turn button:disabled{opacity:.35;cursor:default}
+.zoomrow{text-align:center;margin-top:12px}
+#zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--deep);overflow:auto}#zoom::backdrop{background:var(--deep)}
+#zoom img{display:block;width:max(100%,1500px);max-width:none;height:auto}#zoom button{position:fixed;top:12px;left:12px;background:var(--gold);color:#1b1405;z-index:1}
+@media(max-width:600px){.turn button{padding-inline:12px}}
+</style>
+<div class="band comic"><div><h1>איך מביסים מיליון בעשרים סיבובים</h1><p>קומיקס שמסכם את כל חומר הלימוד.</p>
+<div class="read"><ol id="strip" tabindex="0" aria-label="עמודי הקומיקס">
+<li><button aria-label="הגדלת עמוד 1"><img src="comic/01.webp" width="1920" height="1080" alt="נועה, תלמידת מדעי המחשב, שואלת את פרופ' ביט למה לתכנן אלגוריתמים יעילים אם המחשבים מהירים. הוא מסביר שיעילות נמדדת בזמן ובמקום, ושהיקפי הנתונים גדלים מהר, ולכן אלגוריתם איטי עדיין ייתקע."></button></li>
+<li><button aria-label="הגדלת עמוד 2"><img src="comic/02.webp" width="1920" height="1080" loading=lazy alt="נועה מודדת שני אלגוריתמים בשעון עצר. פרופ' ביט מסביר שהזמן תלוי במחשב, ולכן מודדים לפי אורך הקלט n: כמות המידע שמעובדת בפועל, למשל מספר התאים במערך."></button></li>
+<li><button aria-label="הגדלת עמוד 3"><img src="comic/03.webp" width="1920" height="1080" loading=lazy alt="מה סופרים בקוד? פעולות יסוד, שהן צעדים בסיסיים: בדיקת תנאי, חישוב, השמה, וקלט או פלט יחיד. כל אחת לוקחת זמן קבוע שאינו תלוי באורך המערך."></button></li>
+<li><button aria-label="הגדלת עמוד 4"><img src="comic/04.webp" width="1920" height="1080" loading=lazy alt="בלשות קוד: השמה, חישוב או הדפסה הם צעד אחד. בכל סיבוב סופרים את גוף הלולאה ועוד 2 צעדים, בדיקת תנאי וקידום מונה. מוסיפים 1 לאתחול ו־1 לבדיקה האחרונה שנכשלת. סופרים לפי המקרה הגרוע ביותר."></button></li>
+<li><button aria-label="הגדלת עמוד 5"><img src="comic/05.webp" width="1920" height="1080" loading=lazy alt="מרוץ בין 3n+2 ל־2n+8. בקלט קטן 3n+2 מוביל, וכשהמערך גדל 2n+8 עוקף. זה שיפור בקבוע: היחס בין זמני הריצה מתקרב ל־2/3."></button></li>
+<li><button aria-label="הגדלת עמוד 6"><img src="comic/06.webp" width="1920" height="1080" loading=lazy alt="השוואה בין 5n+6 ל־4n+100,000. עד 99,994 תאים הראשון מהיר יותר, ומשם והלאה השני מוביל. ביעילות בודקים קלטים גדולים מאוד. גם אחרי השיפור העבודה במיליון תאים עדיין ענקית."></button></li>
+<li><button aria-label="הגדלת עמוד 7"><img src="comic/07.webp" width="1920" height="1080" loading=lazy alt="בקלטים גדולים היחס בין שתי פונקציות ליניאריות מתייצב על קבוע, ולכן כולן בסדר גודל ליניארי O(n). נועה מבינה שצריך לשנות את דרך החשיבה כדי לקפוץ הרבה יותר מהר."></button></li>
+<li><button aria-label="הגדלת עמוד 8"><img src="comic/08.webp" width="1920" height="1080" loading=lazy alt="חיפוש בינארי במערך ממוין: בודקים את האמצע, ובכל סיבוב זורקים חצי מהתאים. במקרה הגרוע מספר הסיבובים הוא לוגריתם של n לפי בסיס 2."></button></li>
+<li><button aria-label="הגדלת עמוד 9"><img src="comic/09.webp" width="1920" height="1080" loading=lazy alt="סופרים את החיפוש הבינארי: 5 פעולות יסוד בתוך הלולאה, שרצה עד log n פעמים, ועוד 3 פעולות קבועות מחוצה לה. פונקציית זמן הריצה היא 5log n + 3."></button></li>
+<li><button aria-label="הגדלת עמוד 10"><img src="comic/10.webp" width="1920" height="1080" loading=lazy alt="השוואת מספר הפעולות: ב־10 תאים 27 מול 20, ב־100 תאים 207 מול 36, וב־100,000 תאים הגידול הליניארי מול 86 פעולות בלבד."></button></li>
+<li><button aria-label="הגדלת עמוד 11"><img src="comic/11.webp" width="1920" height="1080" loading=lazy alt="האתגר: מערך של מיליון תאים. נועה חוצה אותו שוב ושוב, והמונה נעצר על 20 סיבובי לולאה בלבד."></button></li>
+<li><button aria-label="הגדלת עמוד 12"><img src="comic/12.webp" width="1920" height="1080" loading=lazy alt="סיכום: מחשב מהיר או שיפור בקבוע לא שוברים את הגידול הליניארי. רק שינוי גישה לחיפוש בינארי מביס מיליון תאים ב־20 סיבובים. אתגר לתלמיד: כמה פעמים תרוץ לולאת החיפוש הבינארי במערך של מיליון תאים?"></button></li>
+</ol>
+<div class="turn"><button id="cprev">הקודם</button><output id="cnum" aria-live="polite">עמוד 1 מתוך 12</output><button id="cnext" class="main">הבא</button></div>
+<div class="zoomrow"><button id="czoom">הגדלת העמוד</button></div></div></div></div>
+<dialog id="zoom" aria-label="עמוד מוגדל"><button id="zclose">סגירה</button><img alt=""></dialog>
 </section>
 
 <style>
@@ -590,6 +622,15 @@ const drawM=x=>{const e=x.p&&x.p<x.ev.length?x.ev[x.p-1]:[-1,-1];$('#b'+x.k).inn
 const tick=()=>{const sp=Math.max(1,Math.round(M.s[0].ev.length/420));let live=0;for(const x of M.s){for(let q=0;q<sp&&x.p<x.ev.length;q++){const e=x.ev[x.p++];if(e.length>2){x.a[e[0]]=e[2];if(e[1]>=0)x.a[e[1]]=e[3]}}drawM(x);if(x.p<x.ev.length)live=1}
  if(live)raf=requestAnimationFrame(tick);else{raf=0;const[b,m]=M.s.map(x=>x.ev.length);$('#mmsg').textContent=b>m?`מיון הבועות ביצע פי ${(b/m).toFixed(1)} יותר פעולות. הגדילו את מספר האיברים והריצו שוב: הפער גדל.`:'בקלט כל כך קטן אין יתרון למיזוג. הגדילו את מספר האיברים ונסו שוב.'}};
 $('#mrun').onclick=()=>{if(raf)return;startM(M.src);$('#mmsg').textContent='';raf=requestAnimationFrame(tick)};$('#mmix').onclick=mix;$('#mn').oninput=mix;
+
+/* ---------- קומיקס ---------- */
+const strip=$('#strip'),pages=[...strip.children],zoom=$('#zoom');let cp=0;
+const showNum=()=>{$('#cnum').textContent=`עמוד ${cp+1} מתוך ${pages.length}`;$('#cprev').disabled=cp==0;$('#cnext').disabled=cp==pages.length-1;const nx=pages[cp+1];if(nx)nx.querySelector('img').loading='eager'};
+const goPage=k=>{k=Math.max(0,Math.min(pages.length-1,k));const a=pages[k].getBoundingClientRect(),b=strip.getBoundingClientRect();strip.scrollBy({left:a.left+a.width/2-b.left-b.width/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+strip.addEventListener('scroll',()=>{const b=strip.getBoundingClientRect();if(!b.width)return;const m=b.left+b.width/2;let k=0,d=1e9;pages.forEach((p,i)=>{const a=p.getBoundingClientRect(),x=Math.abs(a.left+a.width/2-m);if(x<d){d=x;k=i}});if(k!=cp){cp=k;showNum()}},{passive:true});
+const openZoom=()=>{const i=pages[cp].querySelector('img'),z=zoom.querySelector('img');z.src=i.src;z.alt=i.alt;zoom.showModal();zoom.scrollTo(0,0)};
+$('#cprev').onclick=()=>goPage(cp-1);$('#cnext').onclick=()=>goPage(cp+1);$('#czoom').onclick=openZoom;strip.onclick=e=>{if(e.target.closest('button'))openZoom()};$('#zclose').onclick=()=>zoom.close();
+addEventListener('keydown',e=>{if(location.hash!='#comic'||zoom.open)return;if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();goPage(cp+(e.key=='ArrowLeft'?1:-1))}});showNum();
 
 /* ---------- ניווט ---------- */
 const views=$$('[data-v]').map(s=>s.dataset.v);
