@@ -462,11 +462,13 @@ q6:[`for (int i = 0; i < n; i++)
         j //= 2`],
 q7:[`// a, b: two arrays of length n
 for (int i = 0; i < n; i++)
-    if (linear(b, a[i]) != -1)
-        count++;`,`# a, b: two lists of length n
+    for (int j = 0; j < n; j++)
+        if (a[i] == b[j])
+            count++;`,`# a, b: two lists of length n
 for i in range(n):
-    if linear(b, a[i]) != -1:
-        count += 1`],
+    for j in range(n):
+        if a[i] == b[j]:
+            count += 1`],
 q8:[`for (int i = 0; i < n; i++)
     count++;
 
@@ -503,7 +505,7 @@ practice:[
 {id:'q4',a:4,w:`הסכום הוא ${o('n + (n-1) + ... + 1 = n(n+1)/2')}. הגורם הגדול הוא ${o('n²')}.`},
 {id:'q5',a:2,w:`הלולאה הפנימית רצה תמיד 10 פעמים. סך הכול ${o('10n')}. קינון לא תמיד אומר ריבועי.`},
 {id:'q6',a:3,w:`${o('n')} סיבובים חיצוניים, ובכל אחד ${o('log n')} סיבובים פנימיים.`},
-{id:'q7',a:4,w:`הפעולה ${o('linear')} היא חיפוש סדרתי שעולה ${o('O(n)')}, והיא נקראת ${o('n')} פעמים. לולאה יכולה להסתתר בתוך פעולה.`},
+{id:'q7',a:4,w:`כל איבר ב־${o('a')} מושווה לכל ${o('n')} האיברים של ${o('b')}. יש ${o('n')} איברים כאלה, ולכן ${o('n × n = n²')} השוואות.`},
 {id:'q8',a:4,w:`${o('n + n²')}. כשמחברים, הגורם הגדול קובע.`}]};
 let ans=store.get('eff-answers',{});
 const drawQuiz=el=>{const k=el.dataset.quiz;el.innerHTML=QUIZ[k].map((q,i)=>{const op=q.opts||O,p=ans[q.id],done=p!=null;
