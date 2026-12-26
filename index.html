@@ -255,7 +255,7 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 .why{margin:14px 0 0;padding:12px 16px;background:var(--paper);color:#17203a;border-radius:16px}.why x-o{color:#8a2440}
 details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:44px;padding-block:8px}
 @media(max-width:760px){.q{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--wine);text-align:center;padding:26px 16px}footer p{margin:auto}
+footer{background:var(--wine);padding:28px max(5vw,16px)}footer>div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:24px}footer img{flex:none;width:120px;height:120px;border-radius:50%;border:3px solid var(--gold)}footer p{margin:0 0 4px}footer b{font-size:20px}footer a{color:var(--gold);font-weight:700;display:inline-block;padding-block:8px}@media(max-width:600px){footer>div{gap:16px;align-items:flex-start}footer img{width:84px;height:84px}}
 </style>
 <div class="top"><div><h1>האתגר</h1><p>קראו את הקוד, הניחו שאורך הקלט הוא <x-o>n</x-o>, וקבעו את היעילות במקרה הגרוע.</p></div><img src="img/castle.webp" alt="ארמון מואר בלילה מעל המים"></div>
 <div class="band"><div><div class="race g"><h2>מהי היעילות?</h2><output id="score" aria-live="polite"></output></div><div data-quiz="practice" style="margin-top:20px"></div><button id="reset">איפוס כל התשובות</button></div></div>
@@ -265,7 +265,7 @@ footer{background:var(--wine);text-align:center;padding:26px 16px}footer p{margi
 <div class="band"><div class="next"><a class="btn" href="#sorting">חזרה: מיון</a><a class="btn main" href="#contents">ליחידות הלימוד</a></div></div>
 </section>
 </main>
-<footer><p>יעילות אלגוריתמים · אתר לימוד במדעי המחשב לתיכון</p></footer>
+<footer><div><img src="img/ariel.webp" width="360" height="360" alt="אריאל קלפנר"><div><p><b>© כל הזכויות שמורות לאריאל קלפנר</b></p><p>מומחה לשילוב בינה מלאכותית בתהליכי הוראה, למידה והערכה</p><p>טלפון: <a href="tel:+972509540538" dir="ltr">050-9540538</a></p></div></div></footer>
 
 <script>
 {
