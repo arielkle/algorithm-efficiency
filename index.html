@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>יעילות אלגוריתמים</title>
-<meta name="claude:search" content="Hebrew interactive learning site that opens on a full-screen illustrated cover, for high school computer science on algorithm efficiency and Big O. Three units cover input length, elementary operations and basic steps, and constant-factor versus order-of-growth improvement. Students count loop steps, race linear against binary search, watch bubble sort against merge sort, and answer quizzes with code in Java, C# or Python. Illustrated anime fantasy academy look in night blue, gold and crystal teal.">
+<meta name="claude:search" content="Hebrew interactive learning site that opens on a full-screen illustrated cover, for high school computer science on algorithm efficiency and Big O. A units page links to three ClassE units with videos and practice. Extra explanation pages cover input length, elementary operations and basic steps, and constant-factor versus order-of-growth improvement. Students count loop steps, race linear against binary search, watch bubble sort against merge sort, and answer quizzes with code in Java, C# or Python. Illustrated anime fantasy academy look in night blue, gold and crystal teal.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -30,10 +30,10 @@ button[aria-pressed=true]{background:var(--gold);color:#1b1405}
 header{position:sticky;top:0;z-index:9;background:var(--deep);border-bottom:2px solid var(--gold)}
 nav{display:flex;overflow-x:auto;max-width:1240px;margin:auto;padding-inline:8px;scrollbar-width:none}
 nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;padding:12px 14px;min-height:48px;border-bottom:4px solid transparent}
-nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+nav span{flex:none;color:var(--ink);padding:12px 14px 12px 4px;margin-inline-start:10px;border-inline-start:2px solid var(--line)}nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
 .on [data-v]{display:none}.on [data-v].show{display:block}
 </style>
-<header><nav aria-label="פרקי האתר"><a href="#home">שער</a><a href="#contents">יחידות הלימוד</a><a href="#input">1. אורך קלט</a><a href="#counting">2. פעולות יסוד וצעד בסיסי</a><a href="#growth">3. שיפור בקבוע וסדר גודל</a></nav></header>
+<header><nav aria-label="פרקי האתר"><a href="#home">שער</a><a href="#contents">יחידות הלימוד</a><span>הסברים נוספים:</span><a href="#input">אורך קלט</a><a href="#counting">פעולות יסוד וצעד בסיסי</a><a href="#growth">שיפור בקבוע וסדר גודל</a></nav></header>
 <main>
 
 <section data-v="home">
@@ -56,9 +56,9 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:
 .manga b{display:block;font:900 25px/1.15 "Frank Ruhl Libre",David,serif}
 @media(min-width:761px){.manga a:nth-child(1){clip-path:polygon(0 0,100% 0,100% 100%,40px 100%);margin-left:-20px}.manga a:nth-child(2){clip-path:polygon(0 0,calc(100% - 40px) 0,100% 100%,40px 100%);margin-inline:-20px}.manga a:nth-child(3){clip-path:polygon(0 0,calc(100% - 40px) 0,100% 100%,0 100%);margin-right:-20px}}
 .units a:first-child img{object-position:12% 50%}
-.units a{height:300px}.drill{margin-top:32px;background:var(--wine);border:2px solid var(--gold);border-radius:10px;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}.drill p{margin:8px 0 0}.drill .btn{font-size:20px;min-height:56px;padding-inline:32px}.units span{left:-2px;max-width:none;padding:14px 22px 16px;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);min-height:158px}.units b{font-size:26px;margin-block:2px 6px}.units i{display:block;font:700 17px/1.3 Assistant,Arial,sans-serif;color:#8a2440}
+.units a{height:370px}.units small{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;margin-top:5px}.units svg{width:22px;height:22px;flex:none}.drill{margin-top:32px;background:var(--wine);border:2px solid var(--gold);border-radius:10px;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}.drill p{margin:8px 0 0}.drill .btn{font-size:20px;min-height:56px;padding-inline:32px}.units span{left:-2px;max-width:none;padding:14px 22px 16px;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);min-height:206px}.units b{font-size:26px;margin-block:2px 6px}.units i{display:block;font:700 17px/1.3 Assistant,Arial,sans-serif;color:#8a2440}
 @media(min-width:761px){.units a:nth-child(-n+2) span{padding-left:50px}}
-@media(max-width:760px){.manga a:nth-child(n){grid-column:span 6;height:220px}.units a:nth-child(n){height:250px}.units span{min-height:0}}
+@media(max-width:760px){.manga a:nth-child(n){grid-column:span 6;height:220px}.units a:nth-child(n){height:320px}.units span{min-height:0}}
 @media(max-width:600px){.say,.say.t{gap:16px;grid-template-columns:60px minmax(0,1fr)}.say.t{grid-template-columns:minmax(0,1fr) 60px}.say img{width:60px;height:60px}.say p{padding:12px 16px}}
 </style>
 <a class="cover" href="#contents"><img src="img/cover.webp" width="1672" height="941" alt="יעילות אלגוריתמים. כניסה לאתר"></a>
@@ -67,11 +67,11 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:
 <section data-v="contents">
 <div class="band"><div><h1>3 יחידות לימוד</h1>
 <div class="manga units">
-<a href="#input"><img src="img/path.webp" alt=""><span><i>יחידה 1</i><b>יעילות - אורך קלט</b>מהו n, ואיך קובעים אותו לכל סוג של קלט</span></a>
-<a href="#counting"><img src="img/time.webp" alt=""><span><i>יחידה 2</i><b>יעילות - פעולות יסוד וצעד בסיסי</b>מה סופרים, ואיך סופרים בלי שעון</span></a>
-<a href="#growth"><img src="img/tree.webp" alt=""><span><i>יחידה 3</i><b>יעילות - שיפור בקבוע וסדר גודל</b>איזה שיפור באמת משנה כשהקלט גדל</span></a>
+<a href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener"><img src="img/path.webp" alt=""><span><i>יחידה 1</i><b>יעילות - אורך קלט</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="4" fill="#8a2440"/><path d="M10 8l6 4-6 4z" fill="#fffaf0"/></svg>לימוד בסרטונים מובנים</small><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#8a2440"/><path d="M7 12.5l3.5 3.5L17 8.5" fill="none" stroke="#fffaf0" stroke-width="2.6"/></svg>תרגול מובנה</small></span></a>
+<a href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener"><img src="img/time.webp" alt=""><span><i>יחידה 2</i><b>יעילות - פעולות יסוד וצעד בסיסי</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="4" fill="#8a2440"/><path d="M10 8l6 4-6 4z" fill="#fffaf0"/></svg>לימוד בסרטונים מובנים</small><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#8a2440"/><path d="M7 12.5l3.5 3.5L17 8.5" fill="none" stroke="#fffaf0" stroke-width="2.6"/></svg>תרגול מובנה</small></span></a>
+<a href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener"><img src="img/tree.webp" alt=""><span><i>יחידה 3</i><b>יעילות - שיפור בקבוע וסדר גודל</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="4" fill="#8a2440"/><path d="M10 8l6 4-6 4z" fill="#fffaf0"/></svg>לימוד בסרטונים מובנים</small><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#8a2440"/><path d="M7 12.5l3.5 3.5L17 8.5" fill="none" stroke="#fffaf0" stroke-width="2.6"/></svg>תרגול מובנה</small></span></a>
 </div></div>
-<div class="drill"><div><h2>תרגול ב־ClassE</h2><p>סיימתם יחידה? עוברים לתרגל. התרגול נפתח בעמוד חדש.</p></div><a class="btn main" href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener">לתרגול ב־ClassE</a></div>
+<div class="drill"><div><h2>לומדים ומתרגלים ב־ClassE</h2><p>שלוש היחידות נפתחות בעמוד חדש.</p></div><a class="btn main" href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener">כניסה ליחידות הלימוד</a></div>
 </div>
 </section>
 
@@ -99,7 +99,7 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 .pb{margin-top:18px}.pb div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pb i{display:block;height:26px;min-width:3px;background:var(--gold);border-radius:3px;margin-top:6px;transition:width .3s}.pb.c i{background:var(--teal)}
 </style>
 <section data-v="input">
-<div class="top"><div><span class="unit">יחידה 1 מתוך 3</span><h1>יעילות - אורך קלט</h1><p>לפני ששואלים כמה עבודה האלגוריתם עושה, שואלים על כמה נתונים הוא עובד.</p></div><img src="img/path.webp" alt="שביל מתפתל של קוביות זהב"></div>
+<div class="top"><div><span class="unit">הסבר נוסף ליחידה 1</span><h1>יעילות - אורך קלט</h1><p>לפני ששואלים כמה עבודה האלגוריתם עושה, שואלים על כמה נתונים הוא עובד.</p></div><img src="img/path.webp" alt="שביל מתפתל של קוביות זהב"></div>
 <div class="band deep"><div><div class="say"><img src="img/girl.webp" alt="התלמידה"><p>התוכנית שלי עובדת! היא מוצאת כל ספר בספרייה. למה שיהיה אכפת לי איך היא עושה את זה?</p></div>
 <div class="say t"><img src="img/teacher.webp" alt="המורה"><p>כי בספרייה יש מיליון ספרים. שביל הזהב עובר על כולם, אחד אחד. עץ הטורקיז מגיע לספר ב־20 צעדים לכל היותר.</p></div>
 </div></div></div>
@@ -113,13 +113,13 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 <div><div class="big" id="iout" aria-live="polite" dir="ltr" style="text-align:right"></div><div id="cells" aria-hidden="true"></div></div></div></div></div>
 <div class="band"><div class="two"><div><h2>לא כל פעולה תלויה באורך הקלט</h2><p>הפעולה הראשונה עוברת על כל המערך, ולכן מספר הצעדים שלה גדל יחד עם <x-o>n</x-o>. השנייה ניגשת לתא אחד בלבד, ולכן היא מבצעת אותה כמות עבודה בכל אורך קלט.</p></div><div><div data-code="sum"></div><div data-code="one"></div></div></div></div>
 <div class="band deep"><div><h2>בדיקה קצרה</h2><div data-quiz="input"></div></div></div>
-<div class="band"><div class="next"><a class="btn" href="#contents">חזרה ליחידות הלימוד</a><a class="btn main" href="#counting">ליחידה 2</a></div></div>
+<div class="band"><div class="next"><a class="btn" href="#contents">חזרה ליחידות הלימוד</a><a class="btn main" href="#counting">להסבר ליחידה 2</a></div></div>
 </section>
 
 <section data-v="counting">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cube" viewBox="0 0 40 44"><path d="M20 2 38 11 20 20 2 11z" fill="#ffe9a8"/><path d="M2 11 20 20V42L2 32z" fill="#e0a02f"/><path d="M38 11 20 20V42L38 32z" fill="#b97718"/><path d="M20 2 38 11V32L20 42 2 32V11zM2 11 20 20 38 11M20 20V42" fill="none" stroke="#fff3c9" stroke-width="1.5"/></symbol></svg>
-<div class="top"><div><span class="unit">יחידה 2 מתוך 3</span><h1>יעילות - פעולות יסוד וצעד בסיסי</h1><p>שעון עצר מודד את המחשב. ספירת צעדים מודדת את האלגוריתם.</p></div><img src="img/time.webp" alt="שעון חול זהוב מוקף כוכבים"></div>
+<div class="top"><div><span class="unit">הסבר נוסף ליחידה 2</span><h1>יעילות - פעולות יסוד וצעד בסיסי</h1><p>שעון עצר מודד את המחשב. ספירת צעדים מודדת את האלגוריתם.</p></div><img src="img/time.webp" alt="שעון חול זהוב מוקף כוכבים"></div>
 <div class="band"><div class="two"><div><h2>למה לא פשוט למדוד זמן?</h2>
 <p>אותה תוכנית תרוץ בשנייה אחת על מחשב חדש ובעשר שניות על מחשב ישן. לכן זמן בשניות לא אומר אם האלגוריתם עצמו טוב.</p>
 <p>במקום זה סופרים כמה <b>פעולות יסוד</b> האלגוריתם מבצע, כתלות באורך הקלט <x-o>n</x-o>. המספר הזה זהה בכל מחשב.</p></div>
@@ -131,9 +131,9 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 <div style="text-align:center"><div class="big" id="ccount" aria-live="polite"></div><div id="cnote"></div><div id="cubes" aria-hidden="true"></div></div></div></div></div>
 <div class="band deep"><div><h2>סופרים סכום של מערך</h2><div class="two"><div><p>כאן כל שורה בטבלה נספרת כפעולה אחת בכל ביצוע שלה.</p><div data-code="sum"></div></div>
 <div><ul class="sum"><li><span>איפוס הסכום</span><x-o>1</x-o></li><li><span>איפוס מונה הלולאה</span><x-o>1</x-o></li><li><span>בדיקת תנאי הלולאה, כולל הבדיקה האחרונה שנכשלת</span><x-o>n + 1</x-o></li><li><span>קידום המונה</span><x-o>n</x-o></li><li><span>הוספה לסכום</span><x-o>n</x-o></li><li><span>סך הכול</span><x-o>3n + 3</x-o></li></ul>
-<p>בספירה של צעדים בסיסיים התשובה פשוטה יותר: גוף הלולאה מתבצע <x-o>n</x-o> פעמים, ולכן יש <x-o>n</x-o> צעדים בסיסיים. ביחידה 3 נראה למה הספירה הפשוטה מספיקה.</p></div></div></div></div>
+<p>בספירה של צעדים בסיסיים התשובה פשוטה יותר: גוף הלולאה מתבצע <x-o>n</x-o> פעמים, ולכן יש <x-o>n</x-o> צעדים בסיסיים. בהסבר ליחידה 3 נראה למה הספירה הפשוטה מספיקה.</p></div></div></div></div>
 <div class="band"><div><h2>בדיקה קצרה</h2><div data-quiz="counting"></div></div></div>
-<div class="band deep"><div class="next"><a class="btn" href="#input">חזרה ליחידה 1</a><a class="btn main" href="#growth">ליחידה 3</a></div></div>
+<div class="band deep"><div class="next"><a class="btn" href="#input">חזרה להסבר ליחידה 1</a><a class="btn main" href="#growth">להסבר ליחידה 3</a></div></div>
 </section>
 
 <section data-v="growth">
@@ -144,13 +144,13 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}.rules h3{color:var(--teal);margin-bottom:8px}
 @media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.times li{grid-template-columns:96px minmax(0,1fr);gap:2px 10px}.times li>:nth-child(3){grid-column:2;text-align:right}#chart{height:330px}}
 </style>
-<div class="top"><div><span class="unit">יחידה 3 מתוך 3</span><h1>יעילות - שיפור בקבוע וסדר גודל</h1><p>יש שיפור שחוסך תמיד אותו חלק מהעבודה, ויש שיפור שהולך ומתעצם ככל שהקלט גדל.</p></div><img src="img/tree.webp" alt="עץ בינרי של קוביות טורקיז זוהרות"></div>
+<div class="top"><div><span class="unit">הסבר נוסף ליחידה 3</span><h1>יעילות - שיפור בקבוע וסדר גודל</h1><p>יש שיפור שחוסך תמיד אותו חלק מהעבודה, ויש שיפור שהולך ומתעצם ככל שהקלט גדל.</p></div><img src="img/tree.webp" alt="עץ בינרי של קוביות טורקיז זוהרות"></div>
 <div class="band"><div><h2>האם <x-o>n</x-o> ראשוני? שלוש דרכים לבדוק</h2><p>מחפשים מחלק של <x-o>n</x-o>. במקרה הגרוע <x-o>n</x-o> ראשוני, ואז בודקים את כל המועמדים. כאן <x-o>n</x-o> הוא המספר עצמו.</p>
 <div class="lab"><label for="pn">המספר הנבדק: <x-o id="pnv"></x-o></label><input type="range" id="pn" min="0" max="4" value="1" dir="ltr">
 <div class="pb"><div><b>כל המספרים עד <x-o>n - 1</x-o></b><span id="p1"></span></div><i id="w1"></i></div><div class="pb"><div><b>רק עד <x-o>n / 2</x-o>: שיפור בקבוע</b><span id="p2"></span></div><i id="w2"></i></div><div class="pb c"><div><b>רק עד <x-o>√n</x-o>: שיפור בסדר גודל</b><span id="p3"></span></div><i id="w3"></i></div>
 <p id="pmsg" aria-live="polite" style="margin:18px 0 0;font-weight:700"></p></div>
 <div class="rules"><div><h3>המקורי</h3><p>אם מחלק את <x-o>n</x-o>, הוא בין 2 ל־<x-o>n - 1</x-o>. מספר הצעדים הוא בערך <x-o>n</x-o>.</p><div data-code="p1"></div></div><div><h3>שיפור בקבוע</h3><p>אין ל־<x-o>n</x-o> מחלק גדול מ־<x-o>n / 2</x-o> פרט לעצמו. חסכנו חצי, תמיד חצי.</p><div data-code="p2"></div></div><div><h3>שיפור בסדר גודל</h3><p>אם <x-o>n = a × b</x-o>, אחד מהם לא גדול מ־<x-o>√n</x-o>. מספיק לבדוק עד אליו.</p><div data-code="p3"></div></div></div></div></div>
-<div class="band deep"><div class="two"><div><h2>למה משמיטים קבועים?</h2><p>ביחידה 2 ספרנו <x-o>3n + 3</x-o> פעולות. כשיש מיליון איברים, ה־<x-o>+3</x-o> זניח. גם המקדם 3 לא משנה את קצב הגדילה: קלט כפול יצריך בערך פי שניים צעדים.</p><p>לכן משמיטים קבועים וגורמים קטנים, ואומרים שסדר הגודל הוא <x-o>O(n)</x-o>, או בקיצור ליניארי.</p></div><div><h2>אז שיפור בקבוע חסר ערך?</h2><p>לא. תוכנית שרצה בחצי מהזמן היא תוכנית טובה יותר. אבל סדר הגודל שלה לא השתנה: גם <x-o>n</x-o> וגם <x-o>n / 2</x-o> הם <x-o>O(n)</x-o>, ובקלט גדול מספיק אלגוריתם מסדר גודל קטן יותר ינצח אותה.</p></div></div></div>
+<div class="band deep"><div class="two"><div><h2>למה משמיטים קבועים?</h2><p>בהסבר ליחידה 2 ספרנו <x-o>3n + 3</x-o> פעולות. כשיש מיליון איברים, ה־<x-o>+3</x-o> זניח. גם המקדם 3 לא משנה את קצב הגדילה: קלט כפול יצריך בערך פי שניים צעדים.</p><p>לכן משמיטים קבועים וגורמים קטנים, ואומרים שסדר הגודל הוא <x-o>O(n)</x-o>, או בקיצור ליניארי.</p></div><div><h2>אז שיפור בקבוע חסר ערך?</h2><p>לא. תוכנית שרצה בחצי מהזמן היא תוכנית טובה יותר. אבל סדר הגודל שלה לא השתנה: גם <x-o>n</x-o> וגם <x-o>n / 2</x-o> הם <x-o>O(n)</x-o>, ובקלט גדול מספיק אלגוריתם מסדר גודל קטן יותר ינצח אותה.</p></div></div></div>
 <div class="band"><div class="two"><div><h2>ככל שהקו תלול יותר, האלגוריתם איטי יותר</h2><p>הציר האופקי הוא אורך הקלט, והאנכי הוא מספר הצעדים. בקלט של 11 איברים האלגוריתם הריבועי כבר עבר 100 צעדים, והלוגריתמי עוד לא הגיע ל־4.</p>
 <p><b>מהו לוגריתם?</b> <x-o>log n</x-o> הוא מספר הפעמים שאפשר לחלק את <x-o>n</x-o> ב־2 עד שמגיעים ל־1. למשל <x-o>16 → 8 → 4 → 2 → 1</x-o> הם ארבעה חילוקים, ולכן <x-o>log 16 = 4</x-o>.</p></div><svg id="chart" role="img" aria-label="גרף מספר הצעדים לפי אורך הקלט עבור שישה סדרי גודל"></svg></div></div>
 <div class="band deep"><div><h2>כמה זמן נחכה?</h2><p>נניח מחשב שמבצע מיליון צעדים בשנייה. הגדילו את הקלט.</p><div class="lab"><label for="gn">אורך הקלט: <x-o id="gnv"></x-o></label><input type="range" id="gn" min="0" max="5" value="3" dir="ltr"><ul class="times" id="times" aria-live="polite"></ul></div></div></div>
@@ -159,8 +159,8 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 <div><h3>זה בתוך זה: כופלים</h3><p>לכל סיבוב חיצוני יש <x-o>n</x-o> סיבובים פנימיים, ולכן <x-o>O(n²)</x-o>.</p><div data-code="nest"></div></div>
 <div><h3>חוצים בכל סיבוב: לוגריתם</h3><p>הבעיה מתכווצת לחצי בכל צעד, ולכן <x-o>O(log n)</x-o>.</p><div data-code="half"></div></div></div></div></div>
 <div class="band deep"><div><h2>בדיקה קצרה</h2><div data-quiz="growth"></div></div></div>
-<div class="band"><div><h2>דוגמאות ותרגול ליחידה 3</h2><div class="manga"><a href="#searching"><img src="img/tree.webp" alt=""><span><b>חיפוש</b>סדרתי מול בינרי</span></a><a href="#sorting"><img src="img/blocks.webp" alt=""><span><b>מיון</b>בועות מול מיזוג</span></a><a href="#practice"><img src="img/castle.webp" alt=""><span><b>אתגר</b>שמונה קטעי קוד ושאלת מבחן</span></a></div></div></div>
-<div class="band"><div class="next"><a class="btn" href="#counting">חזרה ליחידה 2</a><a class="btn" href="#contents">ליחידות הלימוד</a></div></div>
+<div class="band"><div><h2>דוגמאות נוספות ליחידה 3</h2><div class="manga"><a href="#searching"><img src="img/tree.webp" alt=""><span><b>חיפוש</b>סדרתי מול בינרי</span></a><a href="#sorting"><img src="img/blocks.webp" alt=""><span><b>מיון</b>בועות מול מיזוג</span></a><a href="#practice"><img src="img/castle.webp" alt=""><span><b>אתגר</b>שמונה קטעי קוד ושאלת מבחן</span></a></div></div></div>
+<div class="band"><div class="next"><a class="btn" href="#counting">חזרה להסבר ליחידה 2</a><a class="btn" href="#contents">ליחידות הלימוד</a></div></div>
 </section>
 
 <section data-v="searching">
@@ -184,7 +184,7 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 <div class="band"><div><h2>המקרה הגרוע ביותר, במספרים</h2><div class="vs"><div><span>גודל המערך</span><span>בדיקות בסדרתי</span><span>בדיקות בבינרי</span></div><div><b>1,000</b><b>1,000</b><b>10</b></div><div><b>1,000,000</b><b>1,000,000</b><b>20</b></div></div>
 <div class="say"><img src="img/girl.webp" alt="התלמידה"><p>אז תמיד כדאי למיין קודם ואז לחפש בינרי?</p></div><div class="say t"><img src="img/teacher.webp" alt="המורה"><p>לא תמיד. המיון עצמו עולה <x-o>O(n log n)</x-o>, יותר מחיפוש סדרתי אחד. זה משתלם כשמחפשים באותו מערך פעמים רבות.</p></div></div></div>
 <div class="band deep"><div><h2>בדיקה קצרה</h2><div data-quiz="searching"></div></div></div>
-<div class="band"><div class="next"><a class="btn" href="#growth">חזרה ליחידה 3</a><a class="btn main" href="#sorting">הלאה: מיון</a></div></div>
+<div class="band"><div class="next"><a class="btn" href="#growth">חזרה להסבר ליחידה 3</a><a class="btn main" href="#sorting">הלאה: מיון</a></div></div>
 </section>
 
 <section data-v="sorting">
