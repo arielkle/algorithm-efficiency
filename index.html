@@ -38,10 +38,10 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:
 
 <section data-v="home">
 <style>
-.cover{display:grid;place-items:center;height:100vh;height:100dvh;background:var(--deep)}
-.cover img{width:100%;height:100vh;height:100dvh;object-fit:contain}
+.cover{display:grid;place-items:center;height:calc(100vh - 58px);height:calc(100dvh - 58px);background:var(--deep)}
+.cover{overflow:hidden}.cover img{min-height:0;width:100%;height:100%;object-fit:contain}
 .cover:focus-visible{outline-offset:-6px}
-.cov header,.cov footer{display:none}
+.cov footer{display:none}
 .say{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center;margin-block:18px}
 .say img{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
 .say p{position:relative;margin:0;justify-self:start;background:var(--paper);color:#17203a;border:3px solid #060c1a;border-radius:26px;padding:14px 22px;font-weight:600;max-width:58ch}
@@ -56,9 +56,9 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:
 .manga b{display:block;font:900 25px/1.15 "Frank Ruhl Libre",David,serif}
 @media(min-width:761px){.manga a:nth-child(1){clip-path:polygon(0 0,100% 0,100% 100%,40px 100%);margin-left:-20px}.manga a:nth-child(2){clip-path:polygon(0 0,calc(100% - 40px) 0,100% 100%,40px 100%);margin-inline:-20px}.manga a:nth-child(3){clip-path:polygon(0 0,calc(100% - 40px) 0,100% 100%,0 100%);margin-right:-20px}}
 .units a:first-child img{object-position:12% 50%}
-.units a{height:clamp(360px,56vh,480px)}.units span{left:-2px;max-width:none;padding:14px 22px 16px;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);min-height:158px}.units b{font-size:26px;margin-block:2px 6px}.units i{display:block;font:700 17px/1.3 Assistant,Arial,sans-serif;color:#8a2440}
+.units a{height:300px}.embed{margin-top:40px}.embed iframe{display:block;width:100%;height:max(620px,82vh);border:4px solid var(--gold);border-radius:8px;background:#fff;margin-block:16px}.embed iframe[hidden]{display:none}.embed .tip{margin:14px 0 0;color:var(--soft)}.embed h2+iframe+p{margin-top:12px}.units span{left:-2px;max-width:none;padding:14px 22px 16px;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);min-height:158px}.units b{font-size:26px;margin-block:2px 6px}.units i{display:block;font:700 17px/1.3 Assistant,Arial,sans-serif;color:#8a2440}
 @media(min-width:761px){.units a:nth-child(-n+2) span{padding-left:50px}}
-@media(max-width:760px){.manga a:nth-child(n){grid-column:span 6;height:220px}.units a:nth-child(n){height:330px}.units span{min-height:0}}
+@media(max-width:760px){.manga a:nth-child(n){grid-column:span 6;height:220px}.units a:nth-child(n){height:250px}.units span{min-height:0}}
 @media(max-width:600px){.say,.say.t{gap:16px;grid-template-columns:60px minmax(0,1fr)}.say.t{grid-template-columns:minmax(0,1fr) 60px}.say img{width:60px;height:60px}.say p{padding:12px 16px}}
 </style>
 <a class="cover" href="#contents"><img src="img/cover.webp" width="1672" height="941" alt="יעילות אלגוריתמים. כניסה לאתר"></a>
@@ -71,9 +71,11 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--gold);border-color:
 <a href="#counting"><img src="img/time.webp" alt=""><span><i>יחידה 2</i><b>יעילות - פעולות יסוד וצעד בסיסי</b>מה סופרים, ואיך סופרים בלי שעון</span></a>
 <a href="#growth"><img src="img/tree.webp" alt=""><span><i>יחידה 3</i><b>יעילות - שיפור בקבוע וסדר גודל</b>איזה שיפור באמת משנה כשהקלט גדל</span></a>
 </div></div>
-<div style="margin-top:36px">
-<div class="say"><img src="img/girl.webp" alt="התלמידה"><p>התוכנית שלי עובדת! היא מוצאת כל ספר בספרייה. למה שיהיה אכפת לי איך היא עושה את זה?</p></div>
-<div class="say t"><img src="img/teacher.webp" alt="המורה"><p>כי בספרייה יש מיליון ספרים. שביל הזהב עובר על כולם, אחד אחד. עץ הטורקיז מגיע לספר ב־20 צעדים לכל היותר.</p></div>
+<div class="embed"><h2>לומדים כאן</h2>
+<iframe id="classe" title="שלוש יחידות הלימוד ב־ClassE" data-src="https://www.classe.world/go/ox81xyb2t17wlxh6" allowfullscreen hidden></iframe>
+<p id="noembed">היחידות נפתחות בחלון חדש ב־ClassE.</p>
+<div class="row"><a class="btn main" href="https://www.classe.world/go/ox81xyb2t17wlxh6" target="_blank" rel="noopener">פתיחת היחידות בחלון חדש</a><a class="btn" href="https://www.classe.world/?setLogin=True" target="_blank" rel="noopener">כניסה ל־ClassE</a></div>
+<p class="tip">לא רואים את היחידות? היכנסו לחשבון ClassE שלכם, ואז רעננו את העמוד או פתחו אותן בחלון חדש.</p>
 </div></div>
 </section>
 
@@ -102,6 +104,9 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:600 18px "Je
 </style>
 <section data-v="input">
 <div class="top"><div><span class="unit">יחידה 1 מתוך 3</span><h1>יעילות - אורך קלט</h1><p>לפני ששואלים כמה עבודה האלגוריתם עושה, שואלים על כמה נתונים הוא עובד.</p></div><img src="img/path.webp" alt="שביל מתפתל של קוביות זהב"></div>
+<div class="band deep"><div><div class="say"><img src="img/girl.webp" alt="התלמידה"><p>התוכנית שלי עובדת! היא מוצאת כל ספר בספרייה. למה שיהיה אכפת לי איך היא עושה את זה?</p></div>
+<div class="say t"><img src="img/teacher.webp" alt="המורה"><p>כי בספרייה יש מיליון ספרים. שביל הזהב עובר על כולם, אחד אחד. עץ הטורקיז מגיע לספר ב־20 צעדים לכל היותר.</p></div>
+</div></div></div>
 <div class="band"><div class="two"><div><h2>מהו אורך הקלט?</h2>
 <p><b>אורך הקלט</b> הוא הגודל שקובע כמה עבודה יש לאלגוריתם. מסמנים אותו בדרך כלל באות <x-o>n</x-o>.</p>
 <p>סכום של 10 מספרים ידרוש פחות עבודה מסכום של מיליון מספרים, גם באותו אלגוריתם. לכן לא שואלים "כמה צעדים?" אלא "כמה צעדים <b>כתלות ב־<x-o>n</x-o></b>?"</p></div>
@@ -591,6 +596,7 @@ $('#mrun').onclick=()=>{if(raf)return;startM(M.src);$('#mmsg').textContent='';ra
 /* ---------- ניווט ---------- */
 const views=$$('[data-v]').map(s=>s.dataset.v);
 const route=()=>{let v=location.hash.slice(1);if(!views.includes(v))v='home';document.body.classList.toggle('cov',v=='home');$$('[data-v]').forEach(s=>s.classList.toggle('show',s.dataset.v==v));$$('nav a').forEach(a=>{if(a.hash=='#'+({searching:'growth',sorting:'growth',practice:'growth'}[v]||v)){a.setAttribute('aria-current','page');const n=$('nav'),r=a.getBoundingClientRect(),m=n.getBoundingClientRect();n.scrollLeft+=r.left+r.width/2-m.left-m.width/2}else a.removeAttribute('aria-current')});scrollTo(0,0)};
+{let top1=true;try{top1=self===top}catch{top1=false}if(top1){const f=$('#classe');f.src=f.dataset.src;f.hidden=false;$('#noembed').remove()}}
 document.body.classList.add('on');allCode();$$('[data-quiz]').forEach(drawQuiz);tab('loop');itab('arr');prime();times();setS();mix();
 addEventListener('hashchange',route);route();
 }
